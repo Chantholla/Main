@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --bg-app: #f6f8f1;
   --bg-card: #ffffff;
+  --bg-card-translucent: rgba(255, 255, 255, 0.9);
   --ink: #1e2a20;
   --ink-soft: #6b7a6e;
   --leaf: #3e8562;
@@ -23,6 +26,7 @@
 html.dark {
   --bg-app: #131d17;
   --bg-card: #1d2b22;
+  --bg-card-translucent: rgba(29, 43, 34, 0.9);
   --ink: #eff5f0;
   --ink-soft: #90a398;
   --line: #2c3b31;

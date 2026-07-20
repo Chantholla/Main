@@ -68,7 +68,10 @@ const TABS = [
 export function TabBar() {
   const pathname = usePathname();
   return (
-    <div className="fixed left-2.5 right-2.5 bottom-4 h-[68px] max-w-md mx-auto bg-white/90 dark:bg-[#1d2b22]/90 backdrop-blur-md rounded-3xl shadow-[0_12px_30px_rgba(30,42,32,0.18)] flex items-center justify-around z-40">
+    <div
+      className="fixed left-2.5 right-2.5 bottom-4 h-[68px] max-w-md mx-auto backdrop-blur-md rounded-3xl shadow-[0_12px_30px_rgba(30,42,32,0.18)] flex items-center justify-around z-40"
+      style={{ background: "var(--bg-card-translucent)" }}
+    >
       {TABS.map((tab) => {
         const active = pathname?.startsWith(tab.href);
         return (
