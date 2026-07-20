@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { logoutAction } from "@/lib/actions/auth";
+import { PushSubscribeButton } from "@/components/PushSubscribeButton";
 
 type Settings = {
   name: string;
@@ -141,6 +142,11 @@ export function ProfileClient({ initial }: { initial: Settings }) {
           />
         </Row>
       </div>
+      <p className="text-xs text-ink-soft mt-2 mb-1.5">
+        Deze voorkeuren bepalen of Plenty een melding naar dit apparaat stuurt. Schakel
+        meldingen hieronder ook in de browser in om ze daadwerkelijk te ontvangen.
+      </p>
+      <PushSubscribeButton />
 
       <div className="text-xs font-bold text-ink-soft mt-4 mb-1.5">Binnenkort beschikbaar</div>
       <div className="card px-3.5">

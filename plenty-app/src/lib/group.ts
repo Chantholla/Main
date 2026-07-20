@@ -3,6 +3,7 @@ import { addDays, startOfDay, startOfMonth, startOfWeek } from "@/lib/dates";
 import { computeChallengeProgress, checkChallengeProgress } from "@/lib/challenges";
 import { computeStreak } from "@/lib/streak";
 import { logProductForUser } from "@/lib/logging";
+import { notifyGroupMemberLoggedForYou } from "@/lib/notificationScheduler";
 
 export async function renameGroup(userId: string, groupId: string, name: string) {
   await assertMember(userId, groupId);
@@ -27,6 +28,10 @@ export async function logSharedMeal(
   participantIds: string[]
 ) {
   await assertMember(loggedByUserId, groupId);
+  const [logger, products] = await Promise.all([
+    prisma.user.findUniqueOrThrow({ where: { id: loggedByUserId } }),
+    prisma.product.findMany({ where: { id: { in: productIds } } }),
+  ]);
   const sharedMeal = await prisma.sharedMeal.create({
     data: {
       groupId,
@@ -45,6 +50,13 @@ export async function logSharedMeal(
         sharedMealId: sharedMeal.id,
       });
       newBadgesByUser[participantId].push(...result.newBadges);
+    }
+    if (participantId !== loggedByUserId) {
+      await notifyGroupMemberLoggedForYou(
+        logger.name,
+        participantId,
+        products.map((p) => p.naam)
+      );
     }
   }
 
