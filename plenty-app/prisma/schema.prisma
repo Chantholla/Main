@@ -1,0 +1,232 @@
+// Plenty — Prisma schema (SQLite, local beta)
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  consentAt DateTime?
+
+  onboarded Boolean @default(false)
+
+  dailyGoal   Int @default(5)
+  weeklyGoal  Int @default(30)
+  monthlyGoal Int @default(50)
+
+  darkMode   Boolean @default(false)
+  largerText Boolean @default(false)
+
+  notifDailyReminder Boolean @default(true)
+  notifNewChallenge  Boolean @default(true)
+  notifGroupActivity Boolean @default(true)
+
+  streakFreeDayUsedWeek String? // ISO week key (e.g. 2026-W29) when the free day was last used
+
+  logs             Log[]
+  favorites        Favorite[]
+  personalMeals    PersonalMeal[]
+  groupMemberships GroupMember[]
+  sharedMealsLoggedBy SharedMeal[]      @relation("SharedMealLogger")
+  sharedMealParticipations SharedMealParticipant[]
+  userChallenges   UserChallenge[]
+  userBadges       UserBadge[]
+  notifications    Notification[]
+}
+
+model Product {
+  id          String @id @default(cuid())
+  naam        String
+  emoji       String
+  categorie   String // fruit | groente | kruid
+  subcategorie String
+  tier        String // algemeen | zeldzaam | seizoensgebonden
+  seizoenStartMaand Int
+  seizoenEindMaand  Int
+  seizoenTekst      String
+  voordeel1         String
+  voordeel2         String
+  microbioomTip     String
+
+  logs      Log[]
+  favorites Favorite[]
+  personalMealItems PersonalMealItem[]
+  sharedMealItems   SharedMealItem[]
+
+  @@index([categorie])
+  @@index([subcategorie])
+}
+
+// One row per product logged for a given "counts-for" day.
+model Log {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  loggedFor DateTime // the calendar day this log counts for (midnight, local)
+  createdAt DateTime @default(now())
+  source    String   @default("manual") // manual | search | voice | shared | quick | meal
+  points    Int
+  firstEver Boolean  @default(false)
+  sharedMealId String?
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sharedMeal SharedMeal? @relation(fields: [sharedMealId], references: [id])
+
+  @@index([userId, loggedFor])
+  @@index([productId])
+}
+
+model Favorite {
+  id        String  @id @default(cuid())
+  userId    String
+  productId String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model PersonalMeal {
+  id     String @id @default(cuid())
+  userId String
+  name   String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items  PersonalMealItem[]
+}
+
+model PersonalMealItem {
+  id      String       @id @default(cuid())
+  mealId  String
+  productId String
+  meal    PersonalMeal @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  product Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Group {
+  id         String   @id @default(cuid())
+  name       String
+  inviteCode String   @unique
+  createdAt  DateTime @default(now())
+
+  members      GroupMember[]
+  sharedMeals  SharedMeal[]
+  userChallenges UserChallenge[]
+}
+
+model GroupMember {
+  id       String   @id @default(cuid())
+  groupId  String
+  userId   String
+  joinedAt DateTime @default(now())
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+}
+
+model SharedMeal {
+  id          String   @id @default(cuid())
+  groupId     String
+  loggedById  String
+  name        String?
+  createdAt   DateTime @default(now())
+
+  group    Group   @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  loggedBy User    @relation("SharedMealLogger", fields: [loggedById], references: [id])
+  items    SharedMealItem[]
+  participants SharedMealParticipant[]
+  logs     Log[]
+}
+
+model SharedMealItem {
+  id           String     @id @default(cuid())
+  sharedMealId String
+  productId    String
+  sharedMeal   SharedMeal @relation(fields: [sharedMealId], references: [id], onDelete: Cascade)
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model SharedMealParticipant {
+  id           String     @id @default(cuid())
+  sharedMealId String
+  userId       String
+  sharedMeal   SharedMeal @relation(fields: [sharedMealId], references: [id], onDelete: Cascade)
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([sharedMealId, userId])
+}
+
+model Challenge {
+  id          String @id @default(cuid())
+  key         String @unique
+  title       String
+  description String
+  theme       String // elementen | diversiteit | seizoen | sociaal | ontdek | streak
+  icon        String
+  target      Int    // number of items/events needed to complete
+  durationDays Int   // window (in days) within which progress counts, starting at UserChallenge.startedAt
+  criteriaType   String // see src/lib/challenges.ts for the supported types
+  criteriaParams String // JSON-encoded params for the criteria type
+  badgeId     String @unique
+  badge       Badge  @relation(fields: [badgeId], references: [id])
+
+  userChallenges UserChallenge[]
+}
+
+model UserChallenge {
+  id          String    @id @default(cuid())
+  userId      String
+  challengeId String
+  scope       String // individual | group
+  groupId     String?
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  progress    Int       @default(0)
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challenge Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  group     Group?    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+}
+
+model Badge {
+  id          String @id @default(cuid())
+  key         String @unique
+  name        String
+  icon        String
+  benefitText String
+
+  challenge  Challenge?
+  userBadges UserBadge[]
+}
+
+model UserBadge {
+  id       String   @id @default(cuid())
+  userId   String
+  badgeId  String
+  earnedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String // daily_reminder | new_challenge | group_logged_for_you
+  message   String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Plenty — klikbare mockup</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --bg-app: #F6F8F1;
+  --bg-card: #FFFFFF;
+  --ink: #1E2A20;
+  --ink-soft: #6B7A6E;
+  --leaf: #3E8562;
+  --leaf-dark: #2E6B4C;
+  --coral: #FF7A5C;
+  --teal: #2C7A82;
+  --gold: #E8A93B;
+  --cat-fruit: #E8823D;
+  --cat-veg: #3E7CB1;
+  --cat-herb: #8B5FBF;
+  --line: #E7EDE4;
+  --shadow: 0 8px 24px rgba(30,42,32,0.08);
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+}
+.frame.dark{
+  --bg-app: #131D17;
+  --bg-card: #1D2B22;
+  --ink: #EFF5F0;
+  --ink-soft: #90A398;
+  --line: #2C3B31;
+  --shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+.frame.dark .notch{ background:#000; }
+.frame.dark .tabbar{ background:rgba(29,43,34,0.9); }
+.frame.dark .why-overlay .sheet, .frame.dark .sheet{ background:var(--bg-app); }
+.frame.dark .search-bar input, .frame.dark .text-input{ color:var(--ink); }
+.frame.dark .stat-box, .frame.dark .badge-card, .frame.dark .member-row, .frame.dark .plist-item, .frame.dark .personal-meal-card, .frame.dark .challenge-pick-card, .frame.dark .challenge-mini-card{ background:var(--bg-card); }
+
+.frame.large-text .section-sub{ font-size:13px !important; }
+.frame.large-text .plist-benefit{ font-size:13px !important; }
+.frame.large-text .plist-cat{ font-size:11px !important; }
+.frame.large-text .member-meta{ font-size:13px !important; }
+.frame.large-text .lbl{ font-size:12.5px !important; }
+.frame.large-text .bar-lbl{ font-size:12px !important; }
+.frame.large-text .bar-val{ font-size:13px !important; }
+.frame.large-text .badge-progress{ font-size:11.5px !important; }
+.frame.large-text .badge-name{ font-size:13px !important; }
+.frame.large-text .pts-inline, .frame.large-text .pts-legend-sub{ font-size:12px !important; }
+.frame.large-text .eyebrow{ font-size:13.5px !important; }
+.frame.large-text .goal, .frame.large-text .gauge-status{ font-size:14px !important; }
+.frame.large-text .plist-name, .frame.large-text .member-name{ font-size:16px !important; }
+.frame.large-text .tab span{ font-size:11px !important; }
+*{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+body{
+  margin:0; font-family:'Inter',sans-serif; background:#EEF1EA;
+  display:flex; align-items:flex-start; justify-content:center; padding:40px 16px;
+  min-height:100vh;
+}
+h1,h2,h3,.display{font-family:'Sora',sans-serif;}
+
+.frame{
+  width:390px; height:844px; background:var(--bg-app);
+  border-radius:52px; border: 10px solid #16201A; box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  overflow:hidden; position:relative; display:flex; flex-direction:column;
+}
+.notch{
+  position:absolute; top:10px; left:50%; transform:translateX(-50%);
+  width:120px; height:26px; background:#16201A; border-radius:16px; z-index:50;
+}
+.statusbar{
+  height:48px; display:flex; align-items:flex-end; justify-content:space-between;
+  padding:0 26px 6px; font-size:14px; font-weight:600; color:var(--ink); flex-shrink:0;
+}
+
+.screens{ flex:1; position:relative; overflow:hidden; }
+.screen{
+  position:absolute; inset:0; overflow-y:auto; padding:4px 20px 100px;
+  opacity:0; pointer-events:none; transform:translateY(8px);
+  transition:opacity .22s ease, transform .22s ease;
+}
+.screen.active{ opacity:1; pointer-events:auto; transform:translateY(0); }
+.screen::-webkit-scrollbar{display:none;}
+
+.eyebrow{ font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); }
+.card{ background:var(--bg-card); border-radius:var(--radius-lg); box-shadow:var(--shadow); padding:18px; }
+.pill{
+  display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:999px;
+  font-size:13px; font-weight:600; background:#fff; color:var(--ink); border:1.5px solid var(--line);
+  cursor:pointer; user-select:none; white-space:nowrap;
+}
+.pill.active{ background:var(--leaf); color:#fff; border-color:var(--leaf); }
+.chiprow{ display:flex; gap:8px; overflow-x:auto; padding:2px 0 4px; }
+.chiprow::-webkit-scrollbar{display:none;}
+.subhead{ font-size:12.5px; font-weight:700; color:var(--ink-soft); margin:14px 2px 6px; }
+
+.tabbar{
+  position:absolute; left:10px; right:10px; bottom:16px; height:68px;
+  background:rgba(255,255,255,0.9); backdrop-filter: blur(14px);
+  border-radius:24px; box-shadow: 0 12px 30px rgba(30,42,32,0.18);
+  display:flex; align-items:center; justify-content:space-around; z-index:40;
+}
+.tab{ display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; color:var(--ink-soft); }
+.tab.active{ color:var(--leaf-dark); }
+.tab svg{ width:20px; height:20px; }
+.tab span{ font-size:9.5px; font-weight:600; }
+
+/* demo toggle */
+.demo-toggle{
+  display:inline-flex; align-items:center; gap:6px; background:#fff; border:1.5px solid var(--line);
+  border-radius:999px; padding:6px 12px; font-size:11px; font-weight:700; color:var(--ink-soft);
+  cursor:pointer; margin:2px 0 4px;
+}
+.demo-toggle.on{ background:#FFF3E6; color:#B5651D; border-color:#FFDDB0; }
+
+/* ===== HOME ===== */
+.hero-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 2px 4px; }
+.hello{ font-size:22px; font-weight:800; color:var(--ink); }
+.streak-badge{
+  display:flex; align-items:center; gap:5px; background:#FFF3E6; color:#B5651D;
+  padding:8px 12px; border-radius:999px; font-weight:700; font-size:14px;
+}
+.challenge-card{
+  background: linear-gradient(135deg,#3E8562,#2C7A82); color:#fff; border-radius:var(--radius-lg);
+  padding:20px; margin:10px 0 20px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.challenge-card::after{
+  content:""; position:absolute; right:-30px; top:-30px; width:140px; height:140px; border-radius:50%;
+  background:rgba(255,255,255,0.08);
+}
+.ring-wrap{ display:flex; align-items:center; gap:16px; }
+.ring{ width:64px; height:64px; flex-shrink:0; }
+.challenge-title{ font-size:15px; font-weight:700; margin:0 0 4px; }
+.challenge-sub{ font-size:12.5px; opacity:.85; margin:0; }
+
+.section-title{ font-size:15px; font-weight:700; color:var(--ink); margin:22px 0 4px; display:flex; align-items:center; justify-content:space-between; }
+.section-sub{ font-size:12px; color:var(--ink-soft); margin:0 0 10px; }
+.grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.tile{
+  background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow);
+  padding:12px 6px 10px; text-align:center; cursor:pointer; border:2px solid transparent;
+  transition: transform .12s ease, border-color .12s ease; position:relative;
+}
+.tile:active{ transform:scale(.94); }
+.tile.logged{ border-color:var(--leaf); background:#F1FAF3; }
+.tile .emoji{ font-size:26px; display:block; margin-bottom:6px; }
+.tile .name{ font-size:11px; font-weight:600; color:var(--ink); line-height:1.2; }
+.tile .check{ font-size:9px; line-height:1.15; color:var(--ink-soft); font-weight:600; min-height:11px; margin-top:2px; }
+.tile.logged .check{ color:var(--leaf-dark); font-weight:700; font-size:10px; }
+
+.discover-row{ display:flex; gap:12px; overflow-x:auto; padding:2px 2px 8px; }
+.discover-row::-webkit-scrollbar{display:none;}
+.dcard{
+  min-width:118px; background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow);
+  padding:12px; cursor:pointer; border:2px solid transparent; position:relative;
+}
+.dcard.logged{ border-color:var(--coral); background:#FFF2EE; }
+.dcard .emoji{ font-size:24px; }
+.dcard .name{ font-size:12.5px; font-weight:700; margin-top:6px; }
+.dcard .tag{ font-size:10.5px; color:var(--coral); font-weight:600; margin-top:2px; }
+
+.toast{
+  position:absolute; left:50%; bottom:96px; transform:translateX(-50%) translateY(20px);
+  background:#16201A; color:#fff; padding:10px 18px; border-radius:999px; font-size:13px; font-weight:600;
+  opacity:0; transition: opacity .2s ease, transform .2s ease; z-index:60; white-space:nowrap;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* floating mic button */
+.mic-fab{
+  position:absolute; right:20px; bottom:104px; width:56px; height:56px; border-radius:50%;
+  background: linear-gradient(135deg,#3E8562,#2C7A82); box-shadow:0 10px 24px rgba(46,107,76,0.4);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:45;
+}
+.mic-fab svg{ width:24px; height:24px; }
+
+/* ===== DASHBOARD ===== */
+.period-toggle{ display:flex; background:var(--bg-card); border-radius:999px; padding:4px; margin:14px 0 4px; box-shadow:var(--shadow); }
+.period-opt{ flex:1; text-align:center; padding:9px 2px; border-radius:999px; font-size:12px; font-weight:700; color:var(--ink-soft); cursor:pointer; }
+.period-opt.active{ background:var(--leaf); color:#fff; }
+
+.gauge-card{ text-align:center; padding:20px 18px 16px; margin-top:14px; }
+.gauge-wrap{ position:relative; width:200px; height:120px; margin:0 auto; }
+.gauge-value{ position:absolute; bottom:6px; left:0; right:0; }
+.gauge-value .num{ font-size:30px; font-weight:800; color:var(--ink); }
+.gauge-value .goal{ font-size:12.5px; color:var(--ink-soft); font-weight:600; }
+.gauge-status{ font-size:12.5px; font-weight:700; margin-top:6px; }
+.gauge-status.over{ color:var(--leaf-dark); }
+.gauge-status.under{ color:#B5651D; }
+.goal-editor{ display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px; }
+.stepper-btn{ width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line); background:#fff; font-size:18px; font-weight:700; color:var(--leaf-dark); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.goal-label{ font-size:13px; font-weight:700; color:var(--ink); min-width:110px; }
+
+.challenge-mini-card{
+  background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow); padding:12px 14px;
+  margin:10px 0; cursor:pointer;
+}
+.stat-row{ display:flex; gap:12px; margin-top:16px; }
+.stat-box{ flex:1; background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow); padding:14px; }
+.stat-box .num{ font-size:20px; font-weight:800; color:var(--leaf-dark); }
+.stat-box .lbl{ font-size:11px; color:var(--ink-soft); margin-top:2px; }
+
+.bars{ display:flex; align-items:flex-end; gap:8px; height:110px; margin-top:14px; }
+.bar-col{ flex:1; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; }
+.bar-val{ font-size:11px; font-weight:800; color:var(--leaf-dark); }
+.bar{ width:100%; border-radius:8px 8px 4px 4px; background:linear-gradient(180deg,#5DA97C,#2E6B4C); min-height:4px; }
+.bar-lbl{ font-size:10px; color:var(--ink-soft); font-weight:600; }
+
+.cat-row{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.cat-dot{ width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.cat-track{ flex:1; height:8px; background:var(--line); border-radius:99px; overflow:hidden; }
+.cat-fill{ height:100%; border-radius:99px; }
+.cat-label{ font-size:12.5px; font-weight:600; color:var(--ink); width:70px; }
+.cat-pct{ font-size:12px; font-weight:700; color:var(--ink-soft); width:34px; text-align:right; }
+
+.subcat-pill{ font-size:12px; }
+
+.pts-badge{
+  position:absolute; top:6px; right:6px; background:var(--gold); color:#fff; font-size:9px; font-weight:800;
+  padding:2px 6px; border-radius:999px; line-height:1.3; z-index:2;
+}
+.pts-inline{
+  background:#FFF3E0; color:#B5651D; font-size:10px; font-weight:800; padding:4px 8px; border-radius:999px;
+  white-space:nowrap; flex-shrink:0;
+}
+.pts-legend-row{ display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid var(--line); }
+.pts-legend-row:last-child{ border-bottom:none; }
+.pts-legend-badge{ background:var(--gold); color:#fff; font-size:12px; font-weight:800; padding:5px 10px; border-radius:999px; min-width:34px; text-align:center; }
+.pts-legend-txt{ font-size:12.5px; font-weight:600; color:var(--ink); }
+.pts-legend-sub{ font-size:11px; color:var(--ink-soft); margin-top:1px; }
+
+.top10-row{ display:flex; align-items:center; gap:10px; padding:10px 8px; border-bottom:1px solid var(--line); }
+.top10-row:last-child{ border-bottom:none; }
+.top10-rank{ font-size:13px; font-weight:800; color:var(--ink-soft); width:18px; }
+.top10-emoji{ font-size:20px; width:26px; text-align:center; }
+.top10-name{ font-size:13.5px; font-weight:600; color:var(--ink); flex:1; }
+.top10-track{ width:60px; height:6px; background:var(--line); border-radius:99px; overflow:hidden; margin-right:2px; }
+.top10-fill{ height:100%; border-radius:99px; background:var(--leaf); }
+.top10-count{ font-size:12px; font-weight:700; color:var(--ink-soft); width:34px; text-align:right; }
+.empty-note{ font-size:13px; color:var(--ink-soft); text-align:center; padding:18px 10px; }
+
+/* ===== HOUSEHOLD ===== */
+.group-header{ display:flex; align-items:center; gap:12px; padding:12px 2px 4px; }
+.group-avatar{ width:44px; height:44px; border-radius:14px; background:var(--gold); display:flex; align-items:center; justify-content:center; font-size:20px; }
+.group-name{ font-size:18px; font-weight:800; color:var(--ink); }
+.group-sub{ font-size:12px; color:var(--ink-soft); }
+
+.member-row{
+  display:flex; align-items:center; gap:12px; background:var(--bg-card); border-radius:var(--radius-md);
+  box-shadow:var(--shadow); padding:12px 14px; margin-bottom:10px;
+}
+.rank{ font-size:15px; font-weight:800; color:var(--ink-soft); width:20px; }
+.avatar{ width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:17px; color:#fff; font-weight:700; }
+.member-name{ font-size:14px; font-weight:700; color:var(--ink); }
+.member-meta{ font-size:11.5px; color:var(--ink-soft); }
+.member-score{ margin-left:auto; text-align:right; }
+.member-score .pts{ font-size:15px; font-weight:800; color:var(--leaf-dark); }
+.member-score .lbl{ font-size:10px; color:var(--ink-soft); }
+
+.add-meal-btn{
+  width:100%; background:var(--leaf); color:#fff; border:none; border-radius:var(--radius-md);
+  padding:14px; font-size:14px; font-weight:700; margin-top:6px; cursor:pointer; font-family:'Sora',sans-serif;
+}
+
+/* ===== DISCOVER / PRODUCT LIST ===== */
+.search-bar{
+  display:flex; align-items:center; gap:8px; background:var(--bg-card); border-radius:999px;
+  box-shadow:var(--shadow); padding:12px 16px; margin:12px 0 12px;
+}
+.search-bar input{ border:none; outline:none; font-size:14px; font-family:'Inter',sans-serif; background:transparent; width:100%; color:var(--ink); }
+
+.plist-item{
+  display:flex; align-items:center; gap:12px; background:var(--bg-card); border-radius:var(--radius-md);
+  box-shadow:var(--shadow); padding:12px 14px; margin-bottom:10px; cursor:pointer;
+}
+.plist-emoji{ font-size:26px; width:38px; text-align:center; }
+.plist-name{ font-size:14px; font-weight:700; color:var(--ink); }
+.plist-benefit{ font-size:11.5px; color:var(--teal); font-weight:600; margin-top:1px; }
+.plist-cat{ font-size:9.5px; font-weight:700; color:var(--ink-soft); background:var(--bg-app); padding:3px 8px; border-radius:999px; display:inline-block; margin-top:4px; }
+.plist-right{ display:flex; align-items:center; gap:6px; flex-shrink:0; width:72px; justify-content:flex-end; }
+.plist-quick-add{
+  width:24px; height:24px; border-radius:50%; background:var(--leaf); color:#fff; font-size:15px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; line-height:1;
+}
+
+/* ===== BADGES ===== */
+.badge-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+.badge-card{
+  background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow);
+  padding:14px 8px; text-align:center; position:relative;
+}
+.badge-card.locked{ opacity:.45; }
+.badge-counter{
+  position:absolute; top:5px; right:5px; background:var(--gold); color:#fff; font-size:9px; font-weight:800;
+  padding:2px 5px; border-radius:999px; line-height:1.2; box-shadow:0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* push notificatie */
+.push-banner{
+  position:absolute; top:-140px; left:10px; right:10px; z-index:80; cursor:pointer;
+  background:rgba(255,255,255,0.97); backdrop-filter:blur(10px); border-radius:20px; box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  padding:12px 14px; display:flex; gap:10px; align-items:flex-start; transition: top .35s cubic-bezier(.2,.9,.3,1);
+}
+.push-banner.show{ top:56px; }
+.push-icon{ width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#3E8562,#2C7A82); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.push-title{ font-size:12.5px; font-weight:800; color:var(--ink); }
+.push-body{ font-size:11.5px; color:var(--ink-soft); margin-top:1px; line-height:1.35; }
+
+/* challenge picker */
+.challenge-theme-header{ font-size:12px; font-weight:800; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin:16px 2px 8px; }
+.challenge-pick-card{
+  background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow); padding:13px 14px;
+  margin-bottom:10px; display:flex; gap:12px; align-items:flex-start;
+}
+.challenge-pick-icon{ font-size:24px; flex-shrink:0; }
+.challenge-pick-name{ font-size:13.5px; font-weight:700; color:var(--ink); }
+.challenge-pick-desc{ font-size:11.5px; color:var(--ink-soft); margin-top:2px; line-height:1.4; }
+.challenge-pick-btn{
+  background:var(--leaf); color:#fff; border:none; border-radius:999px; padding:7px 13px; font-size:11px;
+  font-weight:700; margin-top:8px; cursor:pointer; font-family:'Sora',sans-serif;
+}
+.challenge-pick-btn.active{ background:var(--gold); }
+.badge-icon{ font-size:30px; }
+.badge-name{ font-size:11px; font-weight:700; color:var(--ink); margin-top:6px; line-height:1.2; }
+.badge-progress{ font-size:9.5px; color:var(--ink-soft); margin-top:3px; }
+
+/* ===== OVERLAYS ===== */
+.overlay{
+  position:absolute; inset:0; background:rgba(20,28,22,0.5); z-index:70;
+  display:flex; align-items:flex-end; opacity:0; pointer-events:none; transition:opacity .2s ease;
+}
+.overlay.show{ opacity:1; pointer-events:auto; }
+.sheet{
+  background:var(--bg-app); width:100%; border-radius:28px 28px 0 0; padding:18px 20px 28px;
+  max-height:88%; overflow-y:auto; transform:translateY(16px); transition:transform .2s ease;
+}
+.overlay.show .sheet{ transform:translateY(0); }
+.sheet-handle{ width:38px; height:5px; background:var(--line); border-radius:99px; margin:0 auto 14px; }
+.sheet-close{ position:absolute; top:16px; right:20px; font-size:16px; color:var(--ink-soft); cursor:pointer; font-weight:700; z-index:2;}
+.sheet-title{ font-size:18px; font-weight:800; color:var(--ink); margin:0 0 4px; }
+.sheet-sub{ font-size:12.5px; color:var(--ink-soft); margin:0 0 14px; }
+.primary-btn{
+  width:100%; background:var(--leaf); color:#fff; border:none; border-radius:var(--radius-md);
+  padding:14px; font-size:14px; font-weight:700; margin-top:8px; cursor:pointer; font-family:'Sora',sans-serif;
+}
+.secondary-btn{
+  width:100%; background:#fff; color:var(--ink); border:1.5px solid var(--line); border-radius:var(--radius-md);
+  padding:12px; font-size:13px; font-weight:700; margin-top:8px; cursor:pointer; font-family:'Sora',sans-serif;
+}
+
+/* product detail sheet */
+.pd-emoji{ font-size:52px; text-align:center; margin-bottom:6px; }
+.pd-name{ font-size:20px; font-weight:800; text-align:center; color:var(--ink); }
+.pd-sub{ font-size:12.5px; text-align:center; color:var(--teal); font-weight:700; margin-top:2px; }
+.pd-row{ display:flex; align-items:flex-start; gap:10px; background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow); padding:12px 14px; margin-top:12px; }
+.pd-row .ic{ font-size:16px; }
+.pd-row .txt{ font-size:12.5px; color:var(--ink); font-weight:600; line-height:1.4; }
+
+/* voice overlay */
+.voice-center{ text-align:center; padding:20px 10px; }
+.mic-pulse{
+  width:80px; height:80px; border-radius:50%; margin:0 auto 18px;
+  background: linear-gradient(135deg,#3E8562,#2C7A82); display:flex; align-items:center; justify-content:center;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.mic-pulse svg{ width:32px; height:32px; }
+@keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(46,107,76,0.35);} 50%{ box-shadow:0 0 0 16px rgba(46,107,76,0);} }
+.voice-heard{ font-size:14px; font-weight:600; color:var(--ink); margin:6px 0 16px; }
+.voice-chip-row{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:6px; }
+
+/* shared meal builder */
+.member-check-row{ display:flex; align-items:center; gap:10px; padding:9px 4px; }
+.member-check-row input{ width:18px; height:18px; accent-color:var(--leaf); }
+.confetti-piece{
+  position:absolute; top:-14px; width:8px; height:14px; border-radius:2px;
+  animation: confetti-fall 1.9s linear forwards;
+}
+@keyframes confetti-fall{
+  to{ transform: translateY(280px) rotate(360deg); opacity:0; }
+}
+.personal-meal-card{
+  background:var(--bg-card); border-radius:var(--radius-md); box-shadow:var(--shadow); padding:13px 14px;
+  margin-bottom:10px;
+}
+.personal-meal-name{ font-size:13.5px; font-weight:700; color:var(--ink); }
+.personal-meal-items{ font-size:11.5px; color:var(--ink-soft); margin-top:2px; }
+.personal-meal-log-btn{
+  background:var(--leaf); color:#fff; border:none; border-radius:999px; padding:7px 13px; font-size:11px;
+  font-weight:700; margin-top:8px; cursor:pointer; font-family:'Sora',sans-serif;
+}
+.text-input{ width:100%; border:1.5px solid var(--line); border-radius:var(--radius-sm); padding:11px 14px; font-size:13.5px; font-family:'Inter',sans-serif; margin-top:4px; }
+</style>
+</head>
+<body>
+
+<div class="frame">
+  <div class="notch"></div>
+  <div class="statusbar"><span>9:41</span><span>●●●● 5G 🔋</span></div>
+
+  <div class="push-banner" id="push-banner">
+    <div class="push-icon"><span id="push-icon-emoji">🔔</span></div>
+    <div>
+      <div class="push-title" id="push-title">Plenty</div>
+      <div class="push-body" id="push-body">Nieuwe week, nieuwe challenge — bekijk wat je deze week kunt proberen!</div>
+    </div>
+  </div>
+
+  <div class="screens">
+
+    <!-- ============ HOME / LOGGEN ============ -->
+    <div class="screen active" id="screen-home">
+      <div style="display:flex;align-items:center;gap:8px;padding:10px 2px 0;">
+        <div style="width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#3E8562,#2C7A82);display:flex;align-items:center;justify-content:center;font-size:14px;">🦠</div>
+        <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:14px;letter-spacing:.02em;color:var(--ink);">Plenty <span style="font-weight:500;color:var(--ink-soft);font-size:11px;">· eet je gevarieerd</span></div>
+      </div>
+      <div class="hero-row">
+        <div class="hello" id="home-hello">Hoi Emma 👋</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="streak-badge" id="home-streak">🔥 6 dagen op rij</div>
+          <div id="profile-avatar-btn" onclick="openOverlay('profile-overlay')" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3E8562,#2C7A82);display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;font-weight:800;cursor:pointer;flex-shrink:0;">A</div>
+        </div>
+      </div>
+      <div id="streak-free-day" onclick="useStreakFreeDay()" style="font-size:11px; color:var(--ink-soft); padding:0 2px 8px; cursor:pointer;">🕊️ Vrije dag deze week: <span style="font-weight:700; color:var(--leaf-dark);">beschikbaar</span></div>
+
+      <div class="card" style="padding:12px 16px; margin:6px 0 4px; display:flex; align-items:center; gap:12px;">
+        <svg width="40" height="40" viewBox="0 0 40 40" style="flex-shrink:0;">
+          <circle cx="20" cy="20" r="16" fill="none" stroke="#E7EDE4" stroke-width="5"/>
+          <circle id="home-meter-ring" cx="20" cy="20" r="16" fill="none" stroke="#3E8562" stroke-width="5" stroke-linecap="round" stroke-dasharray="60 100.5" transform="rotate(-90 20 20)"/>
+        </svg>
+        <div style="flex:1;">
+          <div style="font-size:12.5px; font-weight:700; color:var(--ink);" id="home-meter-text">17 van 30 deze week</div>
+          <div style="font-size:11px; color:var(--ink-soft);" id="home-meter-sub">57% van je weekdoel</div>
+        </div>
+        <div style="font-size:11px; font-weight:800; color:#B5651D; background:#FFF3E6; padding:6px 10px; border-radius:999px; white-space:nowrap;" id="points-today">⭐ 0 punten vandaag</div>
+      </div>
+      <div class="demo-toggle" onclick="openOverlay('why-overlay')" style="margin-right:8px;">🌱 Waarom Plenty?</div>
+      <div class="demo-toggle" onclick="simulatePush()" style="margin-right:8px;">🔔 Simuleer pushmelding</div>
+      <div class="demo-toggle" onclick="openOverlay('personal-meal-overlay')" style="margin-right:8px;">🍽️ Mijn maaltijden</div>
+      <div class="demo-toggle" onclick="simulateBadge()" style="margin-right:8px;">🏅 Simuleer badge behaald</div>
+      <div class="demo-toggle" id="empty-toggle" onclick="toggleEmptyState()">👀 Bekijk als nieuwe gebruiker</div>
+
+      <div class="search-bar" style="margin:10px 0 0; position:relative;">
+        🔍<input id="home-search-input" placeholder="Zoek een product om te loggen..." oninput="renderHomeSearch()">
+      </div>
+      <div id="home-search-results" style="display:none; margin-top:8px;"></div>
+
+      <div class="card" style="padding:14px 14px 8px; margin:12px 0 4px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <div style="font-size:13px; font-weight:800; color:var(--ink);" id="today-log-title">Vandaag gelogd (0)</div>
+          <div style="display:flex; gap:4px;">
+            <span class="pill log-day-pill active" data-logday="today" onclick="switchLogDay('today')" style="padding:5px 10px;font-size:11px;">Vandaag</span>
+            <span class="pill log-day-pill" data-logday="yesterday" onclick="switchLogDay('yesterday')" style="padding:5px 10px;font-size:11px;">Gisteren</span>
+          </div>
+        </div>
+        <div id="today-log-list"></div>
+      </div>
+
+      <div id="onboarding-checklist" style="display:none; margin:4px 0 4px;">
+        <div class="card" style="padding:14px 16px;">
+          <div style="font-size:13px; font-weight:800; color:var(--ink); margin-bottom:10px;">Aan de slag in 3 stappen</div>
+          <div style="display:flex; align-items:center; gap:10px; padding:6px 0; cursor:pointer;" onclick="showToast('Tik een product hieronder aan om te loggen')">
+            <span style="font-size:17px;">1️⃣</span>
+            <span style="font-size:12.5px; font-weight:600; color:var(--ink);">Log je eerste product hieronder</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; padding:6px 0; cursor:pointer;" onclick="switchTab('dash')">
+            <span style="font-size:17px;">2️⃣</span>
+            <span style="font-size:12.5px; font-weight:600; color:var(--ink);">Stel je doel in op het Dashboard</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; padding:6px 0; cursor:pointer;" onclick="switchTab('house')">
+            <span style="font-size:17px;">3️⃣</span>
+            <span style="font-size:12.5px; font-weight:600; color:var(--ink);">Nodig je groep uit</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="challenge-card" id="challenge-card">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 36 36">
+            <path d="M18 2.5 a15.5 15.5 0 1 1 0 31 a15.5 15.5 0 1 1 0 -31" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="3.5"/>
+            <path id="challenge-ring-fill" d="M18 2.5 a15.5 15.5 0 1 1 0 31 a15.5 15.5 0 1 1 0 -31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="58.4"/>
+            <text id="challenge-ring-text" x="18" y="21.5" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Sora">2/5</text>
+          </svg>
+          <div>
+            <p class="challenge-title" id="challenge-title">Wortelgroente-uitdaging</p>
+            <p class="challenge-sub" id="challenge-sub">2 van de 5 wortelgroenten deze week gegeten — probeer bietjes of pastinaak</p>
+            <p style="margin:6px 0 0;font-size:11.5px;font-weight:700;color:#fff;text-decoration:underline;cursor:pointer;" onclick="openOverlay('challenges-overlay')">Bekijk alle challenges →</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title" id="usuals-title">Jouw meest frequente producten <span style="font-weight:500;color:var(--ink-soft);font-size:12px;">tik om te loggen</span></div>
+      <p class="section-sub" id="usuals-freq-sub" style="margin:-2px 0 10px;color:var(--ink-soft);font-size:11px;">Gebaseerd op je gemiddelde van de afgelopen week</p>
+      <p class="section-sub" id="usuals-sub" style="display:none;">Je hebt nog niets gelogd — begin met een van deze populaire producten</p>
+      <div class="grid4" id="usuals"></div>
+
+      <div class="section-title">Probeer iets nieuws</div>
+      <div class="discover-row" id="discover"></div>
+
+      <div class="mic-fab" onclick="openVoiceOverlay()">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" stroke="#fff" stroke-width="2"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    <!-- ============ DASHBOARD ============ -->
+    <div class="screen" id="screen-dash">
+      <div class="period-toggle" style="margin-top:14px;">
+        <div class="period-opt active" data-subview="overview">Overzicht</div>
+        <div class="period-opt" data-subview="performance">Performance</div>
+      </div>
+
+      <div id="dash-overview">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:2px;">
+        <div class="period-toggle" style="flex:1; margin-right:8px;">
+          <div class="period-opt active" data-period="day">Dag</div>
+          <div class="period-opt" data-period="week">Week</div>
+          <div class="period-opt" data-period="month">Maand</div>
+          <div class="period-opt" data-period="alltime">Altijd</div>
+        </div>
+        <div onclick="openShareOverlay()" style="width:38px;height:38px;border-radius:50%;background:var(--bg-card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;flex-shrink:0;">📤</div>
+      </div>
+
+      <div class="challenge-mini-card" onclick="openOverlay('challenges-overlay')">
+        <div class="ring-wrap" style="gap:12px;">
+          <div id="dash-challenge-icon" style="font-size:26px;">🌍</div>
+          <div style="flex:1;">
+            <div style="font-size:12px; font-weight:700; color:var(--ink);" id="dash-challenge-name">Earth Challenge</div>
+            <div style="font-size:11px; color:var(--ink-soft);" id="dash-challenge-progress">2 van de 5 — tik voor alle challenges</div>
+          </div>
+          <span style="color:var(--ink-soft); font-size:14px;">›</span>
+        </div>
+      </div>
+
+      <div class="card gauge-card">
+        <div class="eyebrow" id="gauge-period-label">Vandaag</div>
+
+        <div class="chiprow" style="justify-content:center; margin:6px 0 4px;">
+          <span class="pill active" data-viz="gauge">Gauge</span>
+          <span class="pill" data-viz="bar">Voortgangsbalk</span>
+        </div>
+
+        <div id="viz-gauge">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 200 110" width="200" height="110">
+            <path d="M14 104 A86 86 0 0 1 186 104" fill="none" stroke="#E7EDE4" stroke-width="14" stroke-linecap="round"/>
+            <path id="gauge-fill" d="M14 104 A86 86 0 0 1 186 104" fill="none" stroke="#E8A93B" stroke-width="14" stroke-linecap="round"/>
+            <path id="gauge-overfill" d="M14 104 A86 86 0 0 1 186 104" fill="none" stroke="#2E6B4C" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 270" opacity="0"/>
+            <circle id="gauge-marker" cx="186" cy="104" r="5" fill="#16201A"/>
+          </svg>
+          <div class="gauge-value">
+            <div class="num" id="gauge-current">3</div>
+            <div class="goal" id="gauge-goal-text">van je doel van 5 producten</div>
+          </div>
+        </div>
+        </div>
+
+        <div id="viz-bar" style="display:none; padding:18px 4px 4px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+            <div class="num" style="font-size:26px;" id="bar-current">3</div>
+            <div class="goal" id="bar-goal-text">van 5 producten</div>
+          </div>
+          <div style="position:relative; height:16px; background:#E7EDE4; border-radius:99px; overflow:hidden;">
+            <div id="bar-fill" style="height:100%; border-radius:99px; background:linear-gradient(90deg,#E8A93B,#D69433); width:60%;"></div>
+            <div id="bar-overfill" style="position:absolute; top:0; height:100%; border-radius:0 99px 99px 0; background:linear-gradient(90deg,#3E8562,#2E6B4C); width:0; opacity:0;"></div>
+            <div style="position:absolute; left:25%; top:0; bottom:0; width:1.5px; background:rgba(30,42,32,0.15);"></div>
+            <div style="position:absolute; left:50%; top:0; bottom:0; width:1.5px; background:rgba(30,42,32,0.15);"></div>
+            <div style="position:absolute; left:75%; top:0; bottom:0; width:1.5px; background:rgba(30,42,32,0.15);"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:4px;">
+            <span style="font-size:9.5px; color:var(--ink-soft);">0%</span>
+            <span style="font-size:9.5px; color:var(--ink-soft);">25%</span>
+            <span style="font-size:9.5px; color:var(--ink-soft);">50%</span>
+            <span style="font-size:9.5px; color:var(--ink-soft);">75%</span>
+            <span style="font-size:9.5px; color:var(--ink-soft);">100%</span>
+          </div>
+        </div>
+        <div class="gauge-status under" id="gauge-status">Nog 2 te gaan</div>
+        <div style="font-size:11.5px; font-weight:700; margin-top:2px;" id="gauge-trend">▲ +4 t.o.v. vorige week</div>
+        <p class="section-sub" id="gauge-mission-line" style="margin:2px 0 0;">3 verschillende soorten voeden 3 verschillende bacteriefamilies</p>
+        <div class="goal-editor">
+          <div class="stepper-btn" id="goal-minus">–</div>
+          <div class="goal-label" id="goal-label">Doel: 5 / dag</div>
+          <div class="stepper-btn" id="goal-plus">+</div>
+        </div>
+      </div>
+
+      <div class="section-title" id="variety-chart-title">Dagelijkse variatie, laatste 7 dagen</div>
+      <div class="bars" id="week-bars"></div>
+
+      <div class="section-title">Per categorie</div>
+      <div class="card">
+        <div class="cat-row"><span class="cat-dot" style="background:var(--cat-fruit);"></span><span class="cat-label">Fruit</span><div class="cat-track"><div class="cat-fill" id="cat-fill-fruit" style="width:40%;background:var(--cat-fruit);"></div></div><span class="cat-pct" id="cat-pct-fruit">40%</span></div>
+        <div class="cat-row"><span class="cat-dot" style="background:var(--cat-veg);"></span><span class="cat-label">Groente</span><div class="cat-track"><div class="cat-fill" id="cat-fill-veg" style="width:45%;background:var(--cat-veg);"></div></div><span class="cat-pct" id="cat-pct-veg">45%</span></div>
+        <div class="cat-row"><span class="cat-dot" style="background:var(--cat-herb);"></span><span class="cat-label">Kruiden</span><div class="cat-track"><div class="cat-fill" id="cat-fill-herb" style="width:15%;background:var(--cat-herb);"></div></div><span class="cat-pct" id="cat-pct-herb">15%</span></div>
+      </div>
+
+      <div class="section-title" id="overzicht-title">Overzicht</div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="num" id="stat-total">54</div><div class="lbl" id="stat-total-lbl">deze maand</div></div>
+        <div class="stat-box"><div class="num" id="stat-avg">2,4</div><div class="lbl" id="stat-avg-lbl">gem. / dag</div></div>
+        <div class="stat-box"><div class="num" id="stat-new">6</div><div class="lbl" id="stat-new-lbl">nieuw geprobeerd</div></div>
+      </div>
+
+      <div class="card" style="padding:12px 14px; margin-top:12px; display:flex; gap:10px; align-items:center;">
+        <div style="font-size:20px;">💡</div>
+        <div style="font-size:11.5px; color:var(--ink); font-weight:600; line-height:1.4;">Tip: probeer bij je volgende maaltijd een extra plant toe te voegen — elke variatie telt mee voor je doel</div>
+      </div>
+
+      <div class="subhead">Groente-subcategorieën <span style="font-weight:500;text-transform:none;letter-spacing:0;">— tik om te ontdekken</span></div>
+      <div class="chiprow" id="subcat-veg-row"></div>
+
+      <div class="subhead">Fruit-subcategorieën <span style="font-weight:500;text-transform:none;letter-spacing:0;">— tik om te ontdekken</span></div>
+      <div class="chiprow" id="subcat-fruit-row"></div>
+
+      <div class="section-title">Meest gegeten producten</div>
+      <div class="card" style="padding:8px 6px;">
+        <div id="top10-list"></div>
+      </div>
+      </div>
+
+      <div id="dash-performance" style="display:none;">
+        <div class="section-title" style="margin-top:14px;">Badges <span style="font-weight:500;color:var(--ink-soft);font-size:12px;" id="badge-count"></span></div>
+        <p class="section-sub">Verzameld door te loggen en nieuwe producten te proberen</p>
+        <div class="badge-grid" id="badge-grid"></div>
+      </div>
+    </div>
+
+    <!-- ============ HOUSEHOLD / HUISHOUDEN ============ -->
+    <div class="screen" id="screen-house">
+
+      <div id="household-empty" style="display:none; padding-top:18px;">
+        <div class="pd-emoji">🏡</div>
+        <div class="sheet-title" style="text-align:center;">Nog geen groep</div>
+        <p class="section-sub" style="text-align:center;">Maak hier je groep aan en nodig je gezin of vrienden uit om samen aan variatie te bouwen</p>
+        <button class="primary-btn" onclick="showToast('Groep \'Mijn groep\' aangemaakt')">+ Maak je groep aan</button>
+
+        <div class="subhead" style="margin-top:20px;">Nodig iemand uit</div>
+        <div class="card" style="padding:12px 14px;">
+          <div style="font-size:11.5px; color:var(--ink-soft); margin-bottom:8px;">Deel deze uitnodigingslink</div>
+          <div style="display:flex; gap:8px; align-items:center; background:var(--bg-app); border-radius:var(--radius-sm); padding:9px 12px;">
+            <div style="flex:1; font-size:11.5px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">plenty.app/join/x7k2p9</div>
+            <div style="font-size:11px; font-weight:800; color:var(--leaf-dark); cursor:pointer; white-space:nowrap;" onclick="showToast('Link gekopieerd')">Kopieer</div>
+          </div>
+          <a href="https://wa.me/?text=Doe%20mee%20met%20mijn%20groep%20op%20Plenty%3A%20plenty.app%2Fjoin%2Fx7k2p9" target="_blank" class="secondary-btn" style="display:block; text-align:center; text-decoration:none; box-sizing:border-box;">💬 Uitnodigen via WhatsApp</a>
+        </div>
+
+        <div class="subhead">Nog geen Plenty?</div>
+        <div class="card" style="padding:12px 14px; display:flex; align-items:center; gap:12px;">
+          <div style="font-size:24px;">📲</div>
+          <div style="flex:1;">
+            <div style="font-size:12.5px; font-weight:700; color:var(--ink);">Download Plenty</div>
+            <div style="font-size:11px; color:var(--ink-soft);">Beschikbaar in de App Store</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="household-existing">
+      <div class="group-header">
+        <div class="group-avatar">🏡</div>
+        <div style="flex:1; cursor:pointer;" onclick="openOverlay('household-switch-overlay')">
+          <div class="group-name" id="active-household-name">Familie Jansen</div>
+          <div class="group-sub" id="active-household-sub">4 leden · gedeelde maaltijden aan</div>
+        </div>
+        <div onclick="openOverlay('household-switch-overlay')" style="font-size:11px; font-weight:700; color:var(--leaf-dark); background:#F1FAF3; padding:6px 10px; border-radius:999px; cursor:pointer; white-space:nowrap;">🔀 Wissel</div>
+        <div onclick="openOverlay('manage-household-overlay')" style="width:34px;height:34px;border-radius:50%;background:var(--bg-card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;flex-shrink:0;">⚙️</div>
+      </div>
+
+      <div class="card" style="padding:13px 14px; margin:12px 0 4px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <div style="font-size:12.5px; font-weight:700; color:var(--ink);" id="household-goal-title">🏡 Familie Fusion — samen doel</div>
+          <div style="font-size:11.5px; font-weight:800; color:var(--leaf-dark);" id="household-goal-fraction">9 / 15</div>
+        </div>
+        <div style="position:relative; height:12px; background:#E7EDE4; border-radius:99px; overflow:hidden;">
+          <div id="household-goal-fill" style="height:100%; border-radius:99px; background:linear-gradient(90deg,#E8A93B,#D69433); width:60%;"></div>
+        </div>
+        <div style="font-size:11px; color:var(--ink-soft); margin-top:6px;">Log samen 15 verschillende producten deze week als groep</div>
+      </div>
+
+      <div class="chiprow" style="margin:14px 0 4px; flex-wrap:wrap; overflow-x:visible;">
+        <span class="pill active" data-lb="week">Wekelijks</span>
+        <span class="pill" data-lb="month">Maandelijks</span>
+        <span class="pill" data-lb="year">Jaarlijks</span>
+        <span class="pill" data-lb="improved-w">↑ Verbeterd (wk)</span>
+        <span class="pill" data-lb="improved-m">↑ Verbeterd (mnd)</span>
+      </div>
+
+      <div style="margin-top:10px;" id="household-list"></div>
+
+      <button class="add-meal-btn" onclick="openMealBuilder()">+ Gedeelde maaltijd toevoegen</button>
+
+      <div class="section-title" style="margin-top:22px;">Onlangs gedeeld</div>
+      <div id="shared-meal-history"></div>
+      </div>
+    </div>
+
+    <!-- ============ DISCOVER / ONTDEKKEN ============ -->
+    <div class="screen" id="screen-discover">
+      <div class="search-bar">🔍<input placeholder="Zoek in 200+ fruit, groente & kruiden" oninput="handleDiscoverSearch(this.value)"></div>
+      <div class="chiprow">
+        <span class="pill active" data-cat="all">Alles</span>
+        <span class="pill" data-cat="fruit">Fruit</span>
+        <span class="pill" data-cat="veg">Groente</span>
+        <span class="pill" data-cat="herb">Kruiden</span>
+      </div>
+      <div class="chiprow" id="subcat-filter-row" style="display:none; margin-top:2px; flex-wrap:wrap; overflow-x:visible;"></div>
+      <div class="subhead" style="margin:14px 2px 6px;">Sorteren & filteren</div>
+      <div class="chiprow" style="margin-top:2px; flex-wrap:wrap; overflow-x:visible; row-gap:8px;">
+        <span class="pill sort-pill active" data-sort="az">A-Z</span>
+        <span class="pill sort-pill" data-sort="most">Meest gegeten</span>
+        <span class="pill sort-pill" data-sort="least">Minst gegeten</span>
+        <span class="pill sort-pill" data-sort="never">🆕 Nog nooit gegeten</span>
+        <span class="pill sort-pill" data-sort="season">🗓️ In het seizoen</span>
+        <span class="pill" id="favorites-filter-chip" onclick="toggleFavoritesOnly()">⭐ Favorieten</span>
+      </div>
+      <div style="margin-top:12px;" id="plist"></div>
+    </div>
+
+    <!-- ============ BADGES: nu onderdeel van Dashboard > Performance ============ -->
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== OVERLAY: waarom Plenty / de missie ===== -->
+  <div class="overlay" id="why-overlay" onclick="closeOnBackdrop(event,'why-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('why-overlay')">✕</div>
+      <div class="sheet-title">Waarom Plenty bestaat 🌱</div>
+      <p class="sheet-sub">De missie achter de app</p>
+      <div class="pd-row"><span class="ic">🦠</span><span class="txt">Je darmen herbergen duizenden soorten bacteriën. Hoe meer verschillende planten je eet, hoe diverser en veerkrachtiger die gemeenschap kan worden.</span></div>
+      <div class="pd-row"><span class="ic">🧠</span><span class="txt">Die diversiteit wordt in onderzoek in verband gebracht met zowel fysiek welzijn (spijsvertering, weerstand) als mentaal welzijn — niet als garantie, maar als geassocieerd patroon.</span></div>
+      <div class="pd-row"><span class="ic">🎯</span><span class="txt">Vuistregel uit onderzoek: rond de 30 verschillende plantensoorten per week/maand wordt vaak genoemd als richtlijn voor microbioom-diversiteit — daarom draait Plenty om variëteit, niet alleen om hoeveelheid.</span></div>
+      <p class="section-sub" style="margin-top:12px;">Plenty doet geen medische beloftes — we helpen je bewust worden van variatie, de rest doet je lichaam.</p>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: puntenuitleg ===== -->
+  <div class="overlay" id="points-overlay" onclick="closeOnBackdrop(event,'points-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('points-overlay')">✕</div>
+      <div class="sheet-title">Hoeveel punten levert iets op? 🏆</div>
+      <p class="sheet-sub">Hoe zeldzamer of onbekender voor jou, hoe meer het oplevert</p>
+      <div class="card" style="padding:4px 12px;">
+        <div class="pts-legend-row">
+          <div class="pts-legend-badge">+1</div>
+          <div><div class="pts-legend-txt">Veelvoorkomend</div><div class="pts-legend-sub">Bijv. tomaat, banaan, ui — altijd verkrijgbaar</div></div>
+        </div>
+        <div class="pts-legend-row">
+          <div class="pts-legend-badge">+2</div>
+          <div><div class="pts-legend-txt">Zeldzaam of exotisch</div><div class="pts-legend-sub">Bijv. passievrucht, radicchio — minder gebruikelijk</div></div>
+        </div>
+        <div class="pts-legend-row">
+          <div class="pts-legend-badge">+3</div>
+          <div><div class="pts-legend-txt">In seizoen</div><div class="pts-legend-sub">Lokaal en nu in seizoen — beter voor milieu én smaak</div></div>
+        </div>
+        <div class="pts-legend-row">
+          <div class="pts-legend-badge">+5</div>
+          <div><div class="pts-legend-txt">Bonus: nieuw voor jou</div><div class="pts-legend-sub">De eerste keer dat je iets logt, bovenop de basiswaarde</div></div>
+        </div>
+      </div>
+      <p class="section-sub" style="margin-top:12px;">Je ziet de puntenwaarde altijd vooraf op elk product, zodat je weet wat iets oplevert vóór je tikt.</p>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: onboarding ===== -->
+  <div class="overlay show" id="onboarding-overlay">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div id="ob-slide-0">
+        <div class="pd-emoji">👋</div>
+        <div class="sheet-title" style="text-align:center;">Welkom bij Plenty!</div>
+        <p class="section-sub" style="text-align:center; margin-bottom:14px;">Hoe mogen we je noemen?</p>
+        <input id="ob-name-input" class="text-input" style="text-align:center; font-size:15px;" placeholder="Je naam">
+      </div>
+      <div id="ob-slide-1" style="display:none;">
+        <div class="pd-emoji">🦠</div>
+        <div class="sheet-title" style="text-align:center;">Je darmen houden van variatie</div>
+        <p class="section-sub" style="text-align:center;">Je darmen herbergen duizenden soorten bacteriën. Hoe meer verschillende planten je eet, hoe diverser die gemeenschap kan worden.</p>
+      </div>
+      <div id="ob-slide-2" style="display:none;">
+        <div class="pd-emoji">🌈</div>
+        <div class="sheet-title" style="text-align:center;">Niet hoeveel, maar hoe verschillend</div>
+        <p class="section-sub" style="text-align:center;">De meeste mensen eten genoeg groente en fruit qua hoeveelheid, maar steeds dezelfde paar soorten. Plenty draait om variatie, niet volume.</p>
+      </div>
+      <div id="ob-slide-3" style="display:none;">
+        <div class="pd-emoji">🎮</div>
+        <div class="sheet-title" style="text-align:center;">Ontdek, verzamel, deel</div>
+        <p class="section-sub" style="text-align:center;">Log wat je eet, verzamel badges voor nieuwe producten, en daag je huisgenoten of vrienden uit — samen bouw je aan variatie.</p>
+      </div>
+      <div style="display:flex; gap:6px; justify-content:center; margin:4px 0 16px;">
+        <div class="ob-dot" id="ob-dot-0" style="width:7px;height:7px;border-radius:50%;background:var(--leaf);"></div>
+        <div class="ob-dot" id="ob-dot-1" style="width:7px;height:7px;border-radius:50%;background:var(--line);"></div>
+        <div class="ob-dot" id="ob-dot-2" style="width:7px;height:7px;border-radius:50%;background:var(--line);"></div>
+        <div class="ob-dot" id="ob-dot-3" style="width:7px;height:7px;border-radius:50%;background:var(--line);"></div>
+      </div>
+      <button class="primary-btn" id="ob-next-btn" onclick="obNext()">Volgende</button>
+      <button class="secondary-btn" id="ob-skip-btn" onclick="obSkip()">Sla over</button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: resultaat delen ===== -->
+  <div class="overlay" id="share-overlay" onclick="closeOnBackdrop(event,'share-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('share-overlay')">✕</div>
+      <div class="sheet-title">Deel je resultaat 📤</div>
+      <p class="sheet-sub">Laat je groep of vrienden zien hoe je ervoor staat</p>
+      <div class="card" style="padding:14px;">
+        <div style="font-size:13px; font-weight:700; color:var(--ink);" id="share-preview-text">🌱 Deze week 17 van de 30 producten gelogd op Plenty — 57% van mijn doel!</div>
+      </div>
+      <button class="primary-btn" onclick="showToast('Resultaat gekopieerd naar klembord')">Kopieer tekst</button>
+      <a id="share-whatsapp-link" href="#" target="_blank" class="secondary-btn" style="display:block; text-align:center; text-decoration:none; box-sizing:border-box;">💬 Deel via WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: lid detail ===== -->
+  <div class="overlay" id="member-detail-overlay" onclick="closeOnBackdrop(event,'member-detail-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('member-detail-overlay')">✕</div>
+      <div style="text-align:center; margin-bottom:10px;">
+        <div id="member-detail-avatar" style="width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 8px;">👩</div>
+        <div class="sheet-title" style="margin:0;" id="member-detail-name">Emma</div>
+        <div class="section-sub" style="margin:0;" id="member-detail-meta">🔥 6 dagen op rij · actief vandaag</div>
+      </div>
+      <div class="subhead" style="margin-top:4px;">Deze week gegeten</div>
+      <div id="member-detail-log"></div>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: groep beheren ===== -->
+  <div class="overlay" id="manage-household-overlay" onclick="closeOnBackdrop(event,'manage-household-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('manage-household-overlay')">✕</div>
+      <div class="sheet-title">Groep beheren ⚙️</div>
+      <div class="subhead" style="margin-top:4px;">Groepsnaam</div>
+      <input class="text-input" id="manage-household-name-input" value="Familie Jansen">
+      <button class="secondary-btn" onclick="saveHouseholdName()">Naam opslaan</button>
+
+      <div class="subhead">Leden</div>
+      <div id="manage-household-members"></div>
+
+      <button class="secondary-btn" style="color:#B5443A; border-color:#F4CFC9; margin-top:16px;" onclick="showToast('Je zou deze groep verlaten')">Verlaat groep</button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: van groep wisselen ===== -->
+  <div class="overlay" id="household-switch-overlay" onclick="closeOnBackdrop(event,'household-switch-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('household-switch-overlay')">✕</div>
+      <div class="sheet-title">Wissel groep 🔀</div>
+      <p class="sheet-sub">Je kunt in meerdere groepen tegelijk zitten</p>
+      <div id="household-switch-list"></div>
+      <button class="secondary-btn" onclick="showToast('Nieuwe groep aanmaken zou hier openen')">+ Nieuwe groep</button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: profiel & instellingen ===== -->
+  <div class="overlay" id="profile-overlay" onclick="closeOnBackdrop(event,'profile-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('profile-overlay')">✕</div>
+      <div style="text-align:center; margin-bottom:12px;">
+        <div id="profile-overlay-avatar" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#3E8562,#2C7A82);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;font-weight:800;margin:0 auto 8px;">A</div>
+        <div class="sheet-title" style="margin:0;" id="profile-overlay-name">Account</div>
+        <div class="section-sub" style="margin:0;">emma@voorbeeld.nl</div>
+      </div>
+      <div class="subhead" style="margin-top:4px;">Weergave</div>
+      <div class="card" style="padding:4px 12px;">
+        <div class="pts-legend-row">
+          <div class="pts-legend-txt" style="flex:1;">🌙 Donkere modus</div>
+          <div class="stepper-btn" id="dark-mode-toggle" style="width:40px;height:24px;border-radius:99px;background:#C7CFC9;color:#fff;font-size:10px;" onclick="toggleDarkMode()">Uit</div>
+        </div>
+        <div class="pts-legend-row">
+          <div class="pts-legend-txt" style="flex:1;">🔠 Grotere tekst</div>
+          <div class="stepper-btn" id="large-text-toggle" style="width:40px;height:24px;border-radius:99px;background:#C7CFC9;color:#fff;font-size:10px;" onclick="toggleLargeText()">Uit</div>
+        </div>
+      </div>
+
+      <div class="subhead" style="margin-top:4px;">Account</div>
+      <div class="card" style="padding:4px 12px;">
+        <div class="pts-legend-row" style="cursor:pointer;" onclick="showToast('Naam wijzigen zou hier openen')">
+          <div class="pts-legend-txt" style="flex:1;">Naam wijzigen</div><span>›</span>
+        </div>
+        <div class="pts-legend-row" style="cursor:pointer;" onclick="showToast('Wachtwoord wijzigen zou hier openen')">
+          <div class="pts-legend-txt" style="flex:1;">Wachtwoord wijzigen</div><span>›</span>
+        </div>
+        <div class="pts-legend-row" style="cursor:pointer;" onclick="closeOverlay('profile-overlay'); openOverlay('points-overlay');">
+          <div class="pts-legend-txt" style="flex:1;">ℹ️ Punten uitleg</div><span>›</span>
+        </div>
+      </div>
+      <div class="subhead">Meldingen</div>
+      <div class="card" style="padding:4px 12px;">
+        <div class="pts-legend-row">
+          <div class="pts-legend-txt" style="flex:1;">Dagelijkse herinnering</div>
+          <div class="stepper-btn notif-toggle" data-notif="daily" style="width:40px;height:24px;border-radius:99px;background:var(--leaf);color:#fff;font-size:10px;" onclick="toggleNotifPref('daily')">Aan</div>
+        </div>
+        <div class="pts-legend-row">
+          <div class="pts-legend-txt" style="flex:1;">Nieuwe challenges</div>
+          <div class="stepper-btn notif-toggle" data-notif="challenges" style="width:40px;height:24px;border-radius:99px;background:var(--leaf);color:#fff;font-size:10px;" onclick="toggleNotifPref('challenges')">Aan</div>
+        </div>
+        <div class="pts-legend-row">
+          <div class="pts-legend-txt" style="flex:1;">Groep-activiteit</div>
+          <div class="stepper-btn notif-toggle" data-notif="household" style="width:40px;height:24px;border-radius:99px;background:var(--leaf);color:#fff;font-size:10px;" onclick="toggleNotifPref('household')">Aan</div>
+        </div>
+      </div>
+
+      <div class="subhead">Binnenkort beschikbaar</div>
+      <div class="card" style="padding:4px 12px;">
+        <div class="pts-legend-row" style="opacity:.6;">
+          <div class="pts-legend-txt" style="flex:1;">📷 Foto herkenning bij loggen</div>
+        </div>
+        <div class="pts-legend-row" style="opacity:.6;">
+          <div class="pts-legend-txt" style="flex:1;">🍳 Receptsuggesties op basis van ingrediënten</div>
+        </div>
+      </div>
+
+      <div class="subhead">Juridisch</div>
+      <div class="card" style="padding:4px 12px;">
+        <div class="pts-legend-row" style="cursor:pointer;" onclick="showToast('Privacybeleid zou hier openen')">
+          <div class="pts-legend-txt" style="flex:1;">Privacybeleid</div><span>›</span>
+        </div>
+        <div class="pts-legend-row" style="cursor:pointer;" onclick="showToast('Algemene voorwaarden zouden hier openen')">
+          <div class="pts-legend-txt" style="flex:1;">Algemene voorwaarden</div><span>›</span>
+        </div>
+      </div>
+      <button class="secondary-btn" style="color:#B5443A; border-color:#F4CFC9;" onclick="showToast('Uitloggen zou hier gebeuren')">Uitloggen</button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: mijn persoonlijke maaltijden ===== -->
+  <div class="overlay" id="personal-meal-overlay" onclick="closeOnBackdrop(event,'personal-meal-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('personal-meal-overlay')">✕</div>
+      <div class="sheet-title">Mijn maaltijden 🍽️</div>
+      <p class="sheet-sub">Persoonlijke sjablonen, niet gedeeld met je groep</p>
+      <div id="personal-meal-list"></div>
+      <button class="secondary-btn" onclick="showToast('Sjabloon maken gebruikt dezelfde productkeuze als de gedeelde maaltijd-builder')">+ Nieuw sjabloon maken</button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: doel-viering ===== -->
+  <div class="overlay" id="celebration-overlay" onclick="closeOnBackdrop(event,'celebration-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()" style="text-align:center;">
+      <div class="sheet-handle"></div>
+      <div id="confetti-container" style="position:relative; height:110px; overflow:hidden;"></div>
+      <div style="font-size:40px; margin-top:-10px;">🎉</div>
+      <div class="sheet-title">Doel gehaald!</div>
+      <p class="section-sub" id="celebration-msg">Je darmen zijn je dankbaar 💚</p>
+      <button class="primary-btn" onclick="closeOverlay('celebration-overlay')">Mooi zo!</button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: badge behaald ===== -->
+  <div class="overlay" id="badge-overlay" onclick="closeOnBackdrop(event,'badge-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()" style="text-align:center;">
+      <div class="sheet-handle"></div>
+      <div id="badge-confetti-container" style="position:relative; height:100px; overflow:hidden;"></div>
+      <div style="font-size:48px; margin-top:-8px;" id="badge-earned-icon">🏅</div>
+      <div class="eyebrow" style="margin-top:6px;">Nieuwe badge behaald!</div>
+      <div class="sheet-title" id="badge-earned-name">Badge naam</div>
+      <p class="section-sub" id="badge-earned-benefit">Voordeel-tekst</p>
+      <button class="primary-btn" onclick="closeOverlay('badge-overlay')">Gaaf, bedankt!</button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: challenge niveau kiezen ===== -->
+  <div class="overlay" id="challenge-scope-overlay" onclick="closeOnBackdrop(event,'challenge-scope-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()" style="text-align:center;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('challenge-scope-overlay')">✕</div>
+      <div style="font-size:32px;" id="scope-challenge-icon">🌍</div>
+      <div class="sheet-title" id="scope-challenge-name">Earth Challenge</div>
+      <p class="sheet-sub">Voor wie geldt deze challenge?</p>
+      <button class="primary-btn" onclick="confirmChallengeScope('individual')">👤 Voor mijzelf</button>
+      <button class="secondary-btn" onclick="confirmChallengeScope('group')">🏡 Voor mijn groep</button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: challenges kiezen ===== -->
+  <div class="overlay" id="challenges-overlay" onclick="closeOnBackdrop(event,'challenges-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()" style="max-height:85%;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('challenges-overlay')">✕</div>
+      <div class="sheet-title">Kies je challenge 🎯</div>
+      <p class="sheet-sub">Elke challenge levert bij voltooien een eigen badge op — sommige zijn herhaalbaar</p>
+      <div id="challenge-list"></div>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: product detail ===== -->
+  <div class="overlay" id="pd-overlay" onclick="closeOnBackdrop(event,'pd-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('pd-overlay')">✕</div>
+      <div class="pd-emoji" id="pd-emoji">🍅</div>
+      <div class="pd-name" id="pd-name">Tomaat</div>
+      <div class="pd-sub" id="pd-sub">Vruchtgroenten</div>
+      <div class="pd-row"><span class="ic">🏆</span><span class="txt" id="pd-points">+2 punten (in seizoen)</span></div>
+      <div class="pd-row"><span class="ic">🗓️</span><span class="txt" id="pd-season">In seizoen: juni – september</span></div>
+      <div class="pd-row"><span class="ic">🦠</span><span class="txt" id="pd-microbiome">Vezelrijk — voedt je microbioom</span></div>
+      <div class="pd-row"><span class="ic">💚</span><span class="txt" id="pd-benefit1">Boost vitamine C</span></div>
+      <div class="pd-row"><span class="ic">✨</span><span class="txt" id="pd-benefit2">Rijk aan antioxidanten</span></div>
+      <button class="primary-btn" id="pd-add-btn">Voeg toe aan log</button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: voice logging ===== -->
+  <div class="overlay" id="voice-overlay" onclick="closeOnBackdrop(event,'voice-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('voice-overlay')">✕</div>
+      <div class="voice-center" id="voice-listening">
+        <div class="mic-pulse"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" stroke="#fff" stroke-width="2"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);">Aan het luisteren…</div>
+        <p class="section-sub" style="margin-top:6px;">Zeg bijvoorbeeld: "tomaat, spinazie en een ei"</p>
+      </div>
+      <div class="voice-center" id="voice-result" style="display:none;">
+        <div class="eyebrow">Ik hoorde</div>
+        <div class="voice-heard">"tomaat, spinazie en een ei"</div>
+        <div class="voice-chip-row">
+          <span class="pill active">✓ Tomaat</span>
+          <span class="pill active">✓ Spinazie</span>
+          <span class="pill" style="opacity:.5;">? Ei — niet herkend als product</span>
+        </div>
+        <button class="primary-btn" onclick="confirmVoiceLog()">Toevoegen (2)</button>
+        <button class="secondary-btn" onclick="closeOverlay('voice-overlay')">Annuleren</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY: shared meal builder ===== -->
+  <div class="overlay" id="meal-overlay" onclick="closeOnBackdrop(event,'meal-overlay')">
+    <div class="sheet" onclick="event.stopPropagation()" style="max-height:82%;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-close" onclick="closeOverlay('meal-overlay')">✕</div>
+      <div class="sheet-title">Nieuwe maaltijd</div>
+      <p class="sheet-sub">Selecteer wat erin zit en voor wie</p>
+
+      <div class="subhead" style="margin-top:2px;">Producten</div>
+      <div class="grid4" id="meal-products"></div>
+
+      <div class="subhead">Wie at mee?</div>
+      <div class="card" style="padding:4px 10px;" id="meal-members"></div>
+
+      <div class="subhead">Opslaan als sjabloon (optioneel)</div>
+      <input class="text-input" id="meal-template-name" placeholder="Bijv. 'Lunch base' of 'Eggs breakie'">
+
+      <button class="primary-btn" onclick="confirmMeal()">Maaltijd toevoegen</button>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tab active" data-screen="home"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 4l8 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Loggen</span></div>
+    <div class="tab" data-screen="dash"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="12" width="4" height="8" rx="1" stroke="currentColor" stroke-width="2"/><rect x="10" y="7" width="4" height="13" rx="1" stroke="currentColor" stroke-width="2"/><rect x="16" y="3" width="4" height="17" rx="1" stroke="currentColor" stroke-width="2"/></svg><span>Dashboard</span></div>
+    <div class="tab" data-screen="house"><svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="9" r="3" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="9" r="3" stroke="currentColor" stroke-width="2"/><path d="M2 20c0-3 2.5-5 6-5s6 2 6 5M10 20c0-3 2.5-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Groep</span></div>
+    <div class="tab" data-screen="discover"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ontdekken</span></div>
+  </div>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const usuals = [
+  {n:'Tomaat',e:'🍅',pts:1},{n:'Komkommer',e:'🥒',pts:1},{n:'Banaan',e:'🍌',pts:1},{n:'Spinazie',e:'🥬',pts:1},
+  {n:'Ui',e:'🧅',pts:1},{n:'Appel',e:'🍎',pts:1},{n:'Wortel',e:'🥕',pts:1},{n:'Paprika',e:'🫑',pts:1}
+];
+const starterSuggestions = [
+  {n:'Tomaat',e:'🍅',pts:1},{n:'Banaan',e:'🍌',pts:1},{n:'Wortel',e:'🥕',pts:1},{n:'Appel',e:'🍎',pts:1},
+  {n:'Komkommer',e:'🥒',pts:1},{n:'Spinazie',e:'🥬',pts:1},{n:'Ui',e:'🧅',pts:1},{n:'Paprika',e:'🫑',pts:1}
+];
+const discover = [
+  {n:'Passievrucht',e:'🟣',tag:'Nieuw voor jou',pts:7},
+  {n:'Venkel',e:'🌿',tag:'In seizoen',pts:3},
+  {n:'Radicchio',e:'🥬',tag:'Zeldzame keuze',pts:2},
+  {n:'Koolrabi',e:'🥦',tag:'Nieuw voor jou',pts:6},
+  {n:'Kweepeer',e:'🍐',tag:'In seizoen',pts:3}
+];
+const householdDatasets = {
+  jansen: {
+    name:'Familie Jansen', emoji:'🏡', sub:'4 leden · gedeelde maaltijden aan',
+    members:['Emma','Tom','Noah (8)','Mila (6)'],
+    avatars: {
+      'Emma':{emoji:'👩',color:'#3E8562'}, 'Tom':{emoji:'👨',color:'#2C7A82'},
+      'Noah (8)':{emoji:'🧒',color:'#E8A93B'}, 'Mila (6)':{emoji:'👧',color:'#FF7A5C'}
+    },
+    lastActive: {
+      'Emma':'actief vandaag', 'Tom':'actief vandaag',
+      'Noah (8)':'actief gisteren', 'Mila (6)':'actief 2 dagen geleden'
+    },
+    recentLogs: {
+      'Emma': [{n:'Tomaat',e:'🍅'},{n:'Spinazie',e:'🥬'},{n:'Bietje',e:'🟥'},{n:'Grapefruit',e:'🍊'}],
+      'Tom': [{n:'Komkommer',e:'🥒'},{n:'Venkel',e:'🌿'},{n:'Framboos',e:'🔴'}],
+      'Noah (8)': [{n:'Banaan',e:'🍌'},{n:'Wortel',e:'🥕'},{n:'Appel',e:'🍎'},{n:'Paprika',e:'🫑'}],
+      'Mila (6)': [{n:'Komkommer',e:'🥒'},{n:'Radijs',e:'🔴'}]
+    },
+    leaderboard: {
+      week:[
+        {name:'Emma',emoji:'👩',pts:214,streak:6,color:'#3E8562'},
+        {name:'Tom',emoji:'👨',pts:198,streak:4,color:'#2C7A82'},
+        {name:'Noah (8)',emoji:'🧒',pts:161,streak:6,color:'#E8A93B'},
+        {name:'Mila (6)',emoji:'👧',pts:140,streak:3,color:'#FF7A5C'}
+      ],
+      month:[
+        {name:'Tom',emoji:'👨',pts:812,streak:4,color:'#2C7A82'},
+        {name:'Emma',emoji:'👩',pts:780,streak:6,color:'#3E8562'},
+        {name:'Noah (8)',emoji:'🧒',pts:640,streak:6,color:'#E8A93B'},
+        {name:'Mila (6)',emoji:'👧',pts:590,streak:3,color:'#FF7A5C'}
+      ],
+      year:[
+        {name:'Emma',emoji:'👩',pts:6210,streak:6,color:'#3E8562'},
+        {name:'Tom',emoji:'👨',pts:5990,streak:4,color:'#2C7A82'},
+        {name:'Mila (6)',emoji:'👧',pts:4120,streak:3,color:'#FF7A5C'},
+        {name:'Noah (8)',emoji:'🧒',pts:3980,streak:6,color:'#E8A93B'}
+      ],
+      'improved-w':[
+        {name:'Mila (6)',emoji:'👧',pts:24,streak:3,color:'#FF7A5C',meta:'+24% t.o.v. vorige week'},
+        {name:'Noah (8)',emoji:'🧒',pts:18,streak:6,color:'#E8A93B',meta:'+18% t.o.v. vorige week'},
+        {name:'Emma',emoji:'👩',pts:9,streak:6,color:'#3E8562',meta:'+9% t.o.v. vorige week'},
+        {name:'Tom',emoji:'👨',pts:2,streak:4,color:'#2C7A82',meta:'+2% t.o.v. vorige week'}
+      ],
+      'improved-m':[
+        {name:'Tom',emoji:'👨',pts:31,streak:4,color:'#2C7A82',meta:'+31% t.o.v. vorige maand'},
+        {name:'Mila (6)',emoji:'👧',pts:22,streak:3,color:'#FF7A5C',meta:'+22% t.o.v. vorige maand'},
+        {name:'Emma',emoji:'👩',pts:14,streak:6,color:'#3E8562',meta:'+14% t.o.v. vorige maand'},
+        {name:'Noah (8)',emoji:'🧒',pts:6,streak:6,color:'#E8A93B',meta:'+6% t.o.v. vorige maand'}
+      ]
+    },
+    groupChallenge: { id:'familie', icon:'🏡', name:'Familie Fusion', target:15, current:9 },
+    sharedMealHistory: [
+      {by:'Tom', when:'Vandaag, 18:20', items:'Tomaat, spinazie, ei', forWho:'4 leden'},
+      {by:'Emma', when:'Gisteren, 12:40', items:'Komkommer, tomaat, spinazie', forWho:'2 leden'},
+      {by:'Noah (8)', when:'2 dagen geleden', items:'Banaan, appel', forWho:'zichzelf'}
+    ]
+  },
+  friends: {
+    name:'Vriendengroep Fit', emoji:'🏃', sub:'5 leden · gedeelde maaltijden uit',
+    members:['Sanne','Daan','Zoë','Kevin','Lotte'],
+    avatars: {
+      'Sanne':{emoji:'👩‍🦰',color:'#2C7A82'}, 'Daan':{emoji:'🧔',color:'#3E8562'},
+      'Zoë':{emoji:'👱‍♀️',color:'#FF7A5C'}, 'Kevin':{emoji:'👨‍🦱',color:'#E8A93B'},
+      'Lotte':{emoji:'👩‍🦳',color:'#8B5FBF'}
+    },
+    lastActive: {
+      'Sanne':'actief vandaag', 'Daan':'actief vandaag',
+      'Zoë':'actief vandaag', 'Kevin':'actief gisteren', 'Lotte':'actief 3 dagen geleden'
+    },
+    recentLogs: {
+      'Sanne': [{n:'Passievrucht',e:'🟣'},{n:'Blauwe bes',e:'🫐'},{n:'Boerenkool',e:'🥬'}],
+      'Daan': [{n:'Bietje',e:'🟥'},{n:'Pastinaak',e:'🥕'},{n:'Tijm',e:'🌿'},{n:'Framboos',e:'🔴'}],
+      'Zoë': [{n:'Grapefruit',e:'🍊'},{n:'Munt',e:'🌿'}],
+      'Kevin': [{n:'Radijs',e:'🔴'},{n:'Venkel',e:'🌿'},{n:'Basilicum',e:'🌿'}],
+      'Lotte': [{n:'Peterselie',e:'🌿'}]
+    },
+    leaderboard: {
+      week:[
+        {name:'Daan',emoji:'🧔',pts:301,streak:9,color:'#3E8562'},
+        {name:'Sanne',emoji:'👩‍🦰',pts:276,streak:7,color:'#2C7A82'},
+        {name:'Kevin',emoji:'👨‍🦱',pts:190,streak:4,color:'#E8A93B'},
+        {name:'Zoë',emoji:'👱‍♀️',pts:172,streak:5,color:'#FF7A5C'},
+        {name:'Lotte',emoji:'👩‍🦳',pts:88,streak:1,color:'#8B5FBF'}
+      ],
+      month:[
+        {name:'Daan',emoji:'🧔',pts:1180,streak:9,color:'#3E8562'},
+        {name:'Sanne',emoji:'👩‍🦰',pts:1050,streak:7,color:'#2C7A82'},
+        {name:'Zoë',emoji:'👱‍♀️',pts:740,streak:5,color:'#FF7A5C'},
+        {name:'Kevin',emoji:'👨‍🦱',pts:690,streak:4,color:'#E8A93B'},
+        {name:'Lotte',emoji:'👩‍🦳',pts:310,streak:1,color:'#8B5FBF'}
+      ],
+      year:[
+        {name:'Daan',emoji:'🧔',pts:9840,streak:9,color:'#3E8562'},
+        {name:'Sanne',emoji:'👩‍🦰',pts:8760,streak:7,color:'#2C7A82'},
+        {name:'Zoë',emoji:'👱‍♀️',pts:6100,streak:5,color:'#FF7A5C'},
+        {name:'Kevin',emoji:'👨‍🦱',pts:5920,streak:4,color:'#E8A93B'},
+        {name:'Lotte',emoji:'👩‍🦳',pts:2430,streak:1,color:'#8B5FBF'}
+      ],
+      'improved-w':[
+        {name:'Lotte',emoji:'👩‍🦳',pts:41,streak:1,color:'#8B5FBF',meta:'+41% t.o.v. vorige week'},
+        {name:'Kevin',emoji:'👨‍🦱',pts:19,streak:4,color:'#E8A93B',meta:'+19% t.o.v. vorige week'},
+        {name:'Zoë',emoji:'👱‍♀️',pts:12,streak:5,color:'#FF7A5C',meta:'+12% t.o.v. vorige week'},
+        {name:'Sanne',emoji:'👩‍🦰',pts:6,streak:7,color:'#2C7A82',meta:'+6% t.o.v. vorige week'},
+        {name:'Daan',emoji:'🧔',pts:3,streak:9,color:'#3E8562',meta:'+3% t.o.v. vorige week'}
+      ],
+      'improved-m':[
+        {name:'Kevin',emoji:'👨‍🦱',pts:28,streak:4,color:'#E8A93B',meta:'+28% t.o.v. vorige maand'},
+        {name:'Lotte',emoji:'👩‍🦳',pts:22,streak:1,color:'#8B5FBF',meta:'+22% t.o.v. vorige maand'},
+        {name:'Zoë',emoji:'👱‍♀️',pts:17,streak:5,color:'#FF7A5C',meta:'+17% t.o.v. vorige maand'},
+        {name:'Daan',emoji:'🧔',pts:8,streak:9,color:'#3E8562',meta:'+8% t.o.v. vorige maand'},
+        {name:'Sanne',emoji:'👩‍🦰',pts:4,streak:7,color:'#2C7A82',meta:'+4% t.o.v. vorige maand'}
+      ]
+    },
+    groupChallenge: { id:'rainbow', icon:'🌈', name:'Rainbow Week', target:5, current:3 },
+    sharedMealHistory: [
+      {by:'Daan', when:'Vandaag, 19:05', items:'Bietje, pastinaak, tijm', forWho:'5 leden'},
+      {by:'Sanne', when:'2 dagen geleden', items:'Passievrucht, blauwe bes', forWho:'3 leden'}
+    ]
+  }
+};
+
+let activeHouseholdId = 'jansen';
+let household = householdDatasets.jansen.leaderboard;
+let householdMembers = householdDatasets.jansen.members;
+let memberAvatars = householdDatasets.jansen.avatars;
+let memberLastActive = householdDatasets.jansen.lastActive;
+let memberRecentLogs = householdDatasets.jansen.recentLogs;
+let groupChallenge = householdDatasets.jansen.groupChallenge;
+let sharedMealHistory = householdDatasets.jansen.sharedMealHistory;
+let pendingChallengeId = null;
+let activeLeaderboardKey = 'week';
+
+const myHouseholds = [
+  {id:'jansen', name:'Familie Jansen', emoji:'🏡', members:4, sub:'4 leden · gedeelde maaltijden aan'},
+  {id:'friends', name:'Vriendengroep Fit', emoji:'🏃', members:5, sub:'5 leden · gedeelde maaltijden uit'}
+];
+const products = [
+  {n:'Passievrucht',e:'🟣',cat:'fruit',catlabel:'Tropisch en exotisch fruit',b:'Boost vitamine C',b2:'Rijk aan vezels',season:'In seizoen: nov – maart',microbioom:'Vezelrijk — voedt je microbioom',tier:'rare',pts:2,timesLogged:2,inSeizoen:false},
+  {n:'Bietje',e:'🟥',cat:'veg',catlabel:'Wortel- en knolgewassen',b:'Ondersteunt bloedsomloop',b2:'Rijk aan foliumzuur',season:'In seizoen: juni – oktober',microbioom:'Bevat prebiotische vezels',tier:'seasonal',pts:3,timesLogged:5,inSeizoen:true},
+  {n:'Pastinaak',e:'🥕',cat:'veg',catlabel:'Wortel- en knolgewassen',b:'Rijk aan vezels',b2:'Bron van vitamine K',season:'In seizoen: oktober – maart',microbioom:'Vezelrijk — voedt je microbioom',tier:'seasonal',pts:3,timesLogged:3,inSeizoen:false},
+  {n:'Basilicum',e:'🌿',cat:'herb',catlabel:'Lipbloemigen',b:'Ontstekingsremmend',b2:'Bevat antioxidanten',season:'In seizoen: mei – september',microbioom:'Draagt bij aan plantendiversiteit',tier:'common',pts:1,timesLogged:9,inSeizoen:true},
+  {n:'Blauwe bes',e:'🫐',cat:'fruit',catlabel:'Zacht fruit (bessen en druiven)',b:'Antioxidanten goed voor je brein',b2:'Laag glycemisch',season:'In seizoen: juni – augustus',microbioom:'Polyfenolen goed voor je darmflora',tier:'seasonal',pts:3,timesLogged:7,inSeizoen:true},
+  {n:'Boerenkool',e:'🥬',cat:'veg',catlabel:'Bladgroenten',b:'Vezels goed voor je darmen',b2:'Rijk aan vitamine K',season:'In seizoen: oktober – februari',microbioom:'Vezelrijk — voedt je microbioom',tier:'common',pts:1,timesLogged:11,inSeizoen:false},
+  {n:'Venkel',e:'🌿',cat:'veg',catlabel:'Stengel- en stengelkruidgroenten',b:'Bevordert de spijsvertering',b2:'Bron van kalium',season:'In seizoen: juli – november',microbioom:'Prebiotische vezels voor je darmflora',tier:'seasonal',pts:3,timesLogged:1,inSeizoen:true},
+  {n:'Grapefruit',e:'🍊',cat:'fruit',catlabel:'Citrusvruchten',b:'Boost vitamine C',b2:'Verfrissend en vezelrijk',season:'In seizoen: december – april',microbioom:'Vezelrijk — voedt je microbioom',tier:'seasonal',pts:3,timesLogged:4,inSeizoen:false},
+  {n:'Tijm',e:'🌿',cat:'herb',catlabel:'Lipbloemigen',b:'Ondersteunt immuunsysteem',b2:'Bevat antioxidanten',season:'Het hele jaar verkrijgbaar',microbioom:'Draagt bij aan plantendiversiteit',tier:'common',pts:1,timesLogged:6,inSeizoen:true},
+  {n:'Radijs',e:'🔴',cat:'veg',catlabel:'Wortel- en knolgewassen',b:'Caloriearme knapperigheid',b2:'Bron van vitamine C',season:'In seizoen: april – juli',microbioom:'Draagt bij aan plantendiversiteit',tier:'common',pts:1,timesLogged:0,inSeizoen:true},
+  {n:'Framboos',e:'🔴',cat:'fruit',catlabel:'Zacht fruit (bessen en druiven)',b:'Goed voor je hart',b2:'Rijk aan vezels',season:'In seizoen: juni – september',microbioom:'Polyfenolen goed voor je darmflora',tier:'seasonal',pts:3,timesLogged:3,inSeizoen:true},
+  {n:'Munt',e:'🌿',cat:'herb',catlabel:'Lipbloemigen',b:'Kalmeert de spijsvertering',b2:'Verfrissende smaak',season:'In seizoen: mei – september',microbioom:'Draagt bij aan plantendiversiteit',tier:'common',pts:1,timesLogged:2,inSeizoen:true},
+  {n:'Peterselie',e:'🌿',cat:'herb',catlabel:'Schermbloemigen',b:'Rijk aan vitamine K',b2:'Bevat antioxidanten',season:'Het hele jaar verkrijgbaar',microbioom:'Draagt bij aan plantendiversiteit',tier:'common',pts:1,timesLogged:5,inSeizoen:true},
+  {n:'Bieslook',e:'🌿',cat:'herb',catlabel:'Lookfamilie',b:'Ondersteunt immuunsysteem',b2:'Milde looksmaak, rijk aan vitamine C',season:'In seizoen: april – september',microbioom:'Draagt bij aan plantendiversiteit',tier:'common',pts:1,timesLogged:1,inSeizoen:true}
+];
+
+const badges = [
+  {icon:'🌱',name:'Eerste product',earned:true,timesEarned:1,benefit:'Je eerste stap richting een gevarieerder dieet — elke reis begint met één product.'},
+  {icon:'🔥',name:'6 dagen streak',earned:true,timesEarned:1,benefit:'Consistentie is waar duurzame gewoontes ontstaan — dit is het begin van een routine.'},
+  {icon:'🧪',name:'10 nieuwe producten',earned:true,timesEarned:1,benefit:'Elke nieuwe soort voedt weer een andere bacteriefamilie in je darmen.'},
+  {icon:'🏡',name:'Groep gestart',earned:true,timesEarned:1,benefit:'Samen eten en variëren houdt vol te houden — gedeelde motivatie werkt.'},
+  {icon:'🦠',name:'30 unieke planten deze maand',earned:false,progress:'17/30',benefit:'Deze vuistregel wordt in onderzoek gekoppeld aan een diverser, veerkrachtiger microbioom.'},
+  {icon:'🌟',name:'30-dagen streak',earned:false,progress:'6/30',benefit:'Een maand consistent loggen maakt variatie een automatische gewoonte.'},
+  {icon:'🌍',name:'Earth Badge',earned:true,timesEarned:3,benefit:'Wortel- en knolgewassen leveren unieke vezels die andere producten niet bieden.'},
+  {icon:'🌊',name:'Ocean Badge',earned:false,progress:'2/5',benefit:'Waterrijke producten dragen bij aan hydratatie én variatie tegelijk.'},
+  {icon:'☀️',name:'Sun Badge',earned:true,timesEarned:1,benefit:'Zongerijpt zomerfruit zit vaak vol antioxidanten op het hoogtepunt van het seizoen.'},
+  {icon:'🍃',name:'Wind Badge',earned:false,progress:'4/6',benefit:'Bladgroenten en kruiden samen geven een brede vezel- en microvoedingsstoffenmix.'},
+  {icon:'🌈',name:'Rainbow Badge',earned:true,timesEarned:2,benefit:'Elke kleur staat voor andere plantstoffen — samen dekken ze een breder spectrum.'},
+  {icon:'🏠',name:'Full House Badge',earned:false,progress:'8/12',benefit:'Alle subcategorieën geraakt betekent een écht compleet en gevarieerd voedingspatroon.'},
+  {icon:'🃏',name:'Underdog Badge',earned:true,timesEarned:1,benefit:'Juist de subcategorieën die je overslaat, missen vaak unieke voedingsstoffen.'},
+  {icon:'📅',name:'Seizoen Badge',earned:false,progress:'3/5',benefit:'Seizoensproducten zijn vaak op hun voedzaamst en het meest divers verkrijgbaar.'},
+  {icon:'🧺',name:'Markt Badge',earned:true,timesEarned:1,benefit:'Buiten de vaste supermarktschappen kijken vergroot je variatie het snelst.'},
+  {icon:'🧒',name:'Kids Badge',earned:true,timesEarned:4,benefit:'Vroeg blootstellen aan variatie helpt kinderen een breder smaakpalet te ontwikkelen.'},
+  {icon:'🆕',name:'Eerste Keer Badge',earned:true,timesEarned:6,benefit:'Elke nieuwe soort is een kans om je microbioom met iets onbekends te voeden.'},
+  {icon:'🔤',name:'A-Z Badge',earned:false,progress:'3/5',benefit:'Een speelse manier om buiten je vaste patroon te denken bij het kiezen van producten.'},
+  {icon:'🔥',name:'7-Daagse Vlam',earned:false,progress:'2/7',benefit:'Een week lang elke dag iets nieuws bouwt razendsnel aan diversiteit.'},
+  {icon:'💪',name:'Comeback Badge',earned:true,timesEarned:1,benefit:'Een gemiste dag hoeft je variatie-doel niet in de weg te staan.'}
+];
+
+const challenges = [
+  {id:'earth', icon:'🌍', theme:'Elementen', name:'Earth Challenge', desc:'Eet minstens 5 verschillende wortel- en knolgewassen', period:'week', target:5, demoProgress:2},
+  {id:'ocean', icon:'🌊', theme:'Elementen', name:'Ocean Challenge', desc:'Eet minstens 5 waterrijke producten, zoals komkommer of courgette', period:'week', target:5, demoProgress:2},
+  {id:'sun', icon:'☀️', theme:'Elementen', name:'Sun Challenge', desc:'Eet minstens 5 zongerijpte zomervruchten', period:'week', target:5, demoProgress:5},
+  {id:'wind', icon:'🍃', theme:'Elementen', name:'Wind Challenge', desc:'Eet minstens 6 verschillende bladgroenten en kruiden', period:'week', target:6, demoProgress:4},
+  {id:'rainbow', icon:'🌈', theme:'Diversiteit', name:'Rainbow Week', desc:'Eet minstens 1 product uit elke kleurgroep', period:'week', target:5, demoProgress:5},
+  {id:'fullhouse', icon:'🏠', theme:'Diversiteit', name:'Full House', desc:'Raak alle 12 subcategorieën minstens 1x', period:'month', target:12, demoProgress:8},
+  {id:'underdog', icon:'🃏', theme:'Diversiteit', name:'Underdog Challenge', desc:'Eet iets uit een subcategorie die je nog nooit hebt geraakt', period:'week', target:1, demoProgress:1},
+  {id:'seizoen', icon:'📅', theme:'Seizoen', name:'Seizoenspuzzel', desc:'Eet 5 producten die deze maand in seizoen zijn', period:'month', target:5, demoProgress:3},
+  {id:'markt', icon:'🧺', theme:'Seizoen', name:'Boerenmarkt Challenge', desc:'Eet 3 producten die je normaal niet bij de supermarkt haalt', period:'week', target:3, demoProgress:3},
+  {id:'familie', icon:'🏡', theme:'Sociaal', name:'Familie Fusion', desc:'Log samen 15 verschillende producten als groep', period:'week', target:15, demoProgress:9},
+  {id:'kids', icon:'🧒', theme:'Sociaal', name:'Kids vs Ouders', desc:'Kinderen loggen 3 nieuwe groenten deze week', period:'week', target:3, demoProgress:3},
+  {id:'maaltijdchain', icon:'🍽️', theme:'Sociaal', name:'Maaltijd Chain', desc:'Log 3 gedeelde maaltijden met minstens 2 huisgenoten', period:'week', target:3, demoProgress:1},
+  {id:'firsttime', icon:'🆕', theme:'Ontdek', name:'Eerste Keer Club', desc:'Log 3 producten die je nog nooit eerder at', period:'week', target:3, demoProgress:2},
+  {id:'az', icon:'🔤', theme:'Ontdek', name:'A-Z Challenge', desc:'Log producten die beginnen met 5 verschillende letters', period:'week', target:5, demoProgress:3},
+  {id:'kruiden', icon:'🌿', theme:'Ontdek', name:'Kruidenmeester', desc:'Probeer alle kruiden binnen 2 weken', period:'month', target:8, demoProgress:5},
+  {id:'flame7', icon:'🔥', theme:'Streak', name:'7-Daagse Vlam', desc:'7 dagen op rij een nieuw, nog niet gelogd product', period:'week', target:7, demoProgress:2},
+  {id:'comeback', icon:'💪', theme:'Streak', name:'Comeback Challenge', desc:'Log na een gemiste dag alsnog 3 producten om je week te redden', period:'week', target:3, demoProgress:0}
+];
+let activeChallengeId = 'earth';
+
+const periods = {
+  day:   { label:'Vandaag',    goal:5,  current:3,  unit:'dag'    },
+  week:  { label:'Deze week',  goal:30, current:34, unit:'week'   },
+  month: { label:'Deze maand', goal:50, current:54, unit:'maand'  }
+};
+const top10 = {
+  day: [
+    {n:'Tomaat',e:'🍅',count:1},
+    {n:'Banaan',e:'🍌',count:1},
+    {n:'Spinazie',e:'🥬',count:1}
+  ],
+  week: [
+    {n:'Tomaat',e:'🍅',count:5},
+    {n:'Komkommer',e:'🥒',count:4},
+    {n:'Banaan',e:'🍌',count:4},
+    {n:'Spinazie',e:'🥬',count:3},
+    {n:'Appel',e:'🍎',count:3},
+    {n:'Ui',e:'🧅',count:2},
+    {n:'Wortel',e:'🥕',count:2},
+    {n:'Paprika',e:'🫑',count:2}
+  ],
+  month: [
+    {n:'Tomaat',e:'🍅',count:18},
+    {n:'Komkommer',e:'🥒',count:15},
+    {n:'Banaan',e:'🍌',count:13},
+    {n:'Spinazie',e:'🥬',count:11},
+    {n:'Appel',e:'🍎',count:10},
+    {n:'Ui',e:'🧅',count:9},
+    {n:'Wortel',e:'🥕',count:8},
+    {n:'Paprika',e:'🫑',count:7},
+    {n:'Broccoli',e:'🥦',count:5},
+    {n:'Citroen',e:'🍋',count:4}
+  ],
+  alltime: [
+    {n:'Tomaat',e:'🍅',count:214},
+    {n:'Komkommer',e:'🥒',count:187},
+    {n:'Banaan',e:'🍌',count:165},
+    {n:'Spinazie',e:'🥬',count:142},
+    {n:'Appel',e:'🍎',count:130},
+    {n:'Ui',e:'🧅',count:121},
+    {n:'Wortel',e:'🥕',count:110},
+    {n:'Paprika',e:'🫑',count:96},
+    {n:'Broccoli',e:'🥦',count:74},
+    {n:'Citroen',e:'🍋',count:58}
+  ]
+};
+
+const weekBars = [
+  {d:'Ma',count:4},{d:'Di',count:6},{d:'Wo',count:3},{d:'Do',count:7},
+  {d:'Vr',count:5},{d:'Za',count:8},{d:'Zo',count:6}
+];
+const monthWeekBars = [
+  {d:'Wk 1',count:22},{d:'Wk 2',count:28},{d:'Wk 3',count:19},{d:'Wk 4',count:17}
+];
+const yearMonthBars = [
+  {d:'Feb',count:38},{d:'Mrt',count:44},{d:'Apr',count:51},{d:'Mei',count:47},{d:'Jun',count:58},{d:'Jul',count:54}
+];
+
+function renderBarsGeneric(dataArr, goal, boldLast){
+  const maxCount = Math.max(...dataArr.map(b=>b.count));
+  const scaleMax = Math.max(goal * 1.2, maxCount);
+  document.getElementById('week-bars').innerHTML = dataArr.map((b,i)=>{
+    const reached = b.count >= goal;
+    const color = reached ? 'linear-gradient(180deg,#5DA97C,#2E6B4C)' : 'linear-gradient(180deg,#F0C168,#D69433)';
+    const isLast = boldLast && i===dataArr.length-1;
+    const icon = reached ? '✓' : '○';
+    return `
+    <div class="bar-col">
+      <div class="bar-val" style="color:${reached ? 'var(--leaf-dark)' : '#B5651D'};">${icon} ${b.count}</div>
+      <div class="bar" style="height:${(b.count/scaleMax)*100}%; background:${color};"></div>
+      <div class="bar-lbl" style="${isLast ? 'font-weight:800;color:var(--ink);' : ''}">${b.d}</div>
+    </div>`;
+  }).join('');
+}
+function renderEmptyBars(dataArr){
+  document.getElementById('week-bars').innerHTML = dataArr.map(b=>`
+    <div class="bar-col">
+      <div class="bar-val" style="color:var(--ink-soft);">–</div>
+      <div class="bar" style="height:5%; background:#E7EDE4;"></div>
+      <div class="bar-lbl">${b.d}</div>
+    </div>`).join('');
+}
+function renderWeekBars(){
+  const titleEl = document.getElementById('variety-chart-title');
+  let dataArr, goal, boldLast=false, title;
+  if(activePeriod==='month'){
+    dataArr = monthWeekBars; goal = periods.week.goal; title = 'Wekelijkse variatie, deze maand';
+  } else if(activePeriod==='alltime'){
+    dataArr = yearMonthBars; goal = periods.month.goal; title = 'Maandelijkse variatie, afgelopen 6 maanden';
+  } else {
+    dataArr = weekBars; goal = periods.day.goal; title = 'Dagelijkse variatie, laatste 7 dagen'; boldLast = true;
+  }
+  titleEl.textContent = title;
+  if(isNewUser){ renderEmptyBars(dataArr); return; }
+  renderBarsGeneric(dataArr, goal, boldLast);
+}
+
+let activePeriod = 'day';
+let isNewUser = false;
+let mealSelection = new Set();
+
+/* ---------- HOME render ---------- */
+function renderUsuals(){
+  const list = isNewUser ? starterSuggestions : usuals;
+  document.getElementById('usuals').innerHTML = list.map((p,i)=>`
+    <div class="tile" data-i="${i}" onclick="toggleTile(this,'${p.n}',${p.pts},'${p.e}')">
+      <span class="pts-badge">+${p.pts}</span>
+      <span class="emoji">${p.e}</span>
+      <div class="name">${p.n}</div>
+      <div class="check">Klik om te loggen</div>
+    </div>`).join('');
+}
+function renderDiscover(){
+  document.getElementById('discover').innerHTML = discover.map((p,i)=>`
+    <div class="dcard" data-i="${i}" onclick="toggleTile(this,'${p.n}',${p.pts},'${p.e}')">
+      <span class="pts-badge">+${p.pts}</span>
+      <span class="emoji">${p.e}</span>
+      <div class="name">${p.n}</div>
+      <div class="tag">${p.tag}</div>
+    </div>`).join('');
+}
+function toggleTile(el,name,points,emoji){
+  const willLog = !el.classList.contains('logged');
+  const checkEl = el.querySelector('.check');
+  if(willLog){
+    el.classList.add('logged');
+    if(checkEl) checkEl.textContent = '✓ gelogd';
+    logProduct(name, emoji, points);
+  } else {
+    el.classList.remove('logged');
+    if(checkEl) checkEl.textContent = 'Klik om te loggen';
+    removeFromLog(name);
+  }
+}
+function toggleEmptyState(){
+  isNewUser = !isNewUser;
+  const btn = document.getElementById('empty-toggle');
+  btn.classList.toggle('on', isNewUser);
+  btn.textContent = isNewUser ? '👀 Bekijk als bestaande gebruiker' : '👀 Bekijk als nieuwe gebruiker';
+
+  document.getElementById('usuals-title').style.display = isNewUser ? 'none' : 'flex';
+  document.getElementById('usuals-freq-sub').style.display = isNewUser ? 'none' : 'block';
+  document.getElementById('usuals-sub').style.display = isNewUser ? 'block' : 'none';
+  document.getElementById('onboarding-checklist').style.display = isNewUser ? 'block' : 'none';
+  document.getElementById('home-streak').textContent = isNewUser ? '🔥 Start je streak' : '🔥 6 dagen op rij';
+  if(isNewUser){
+    logsByDay.today = [];
+    activeLogDay = 'today';
+    document.querySelectorAll('.log-day-pill').forEach(c=>c.classList.remove('active'));
+    document.querySelector('.log-day-pill[data-logday="today"]').classList.add('active');
+  }
+  renderTodayLogList();
+  updatePointsTodayCounter();
+  if(isNewUser){
+    document.getElementById('home-hello').textContent = 'Hoi daar 👋';
+    document.getElementById('profile-avatar-btn').textContent = 'A';
+    document.getElementById('profile-overlay-avatar').textContent = 'A';
+    document.getElementById('profile-overlay-name').textContent = 'Account';
+    userName = null;
+  } else {
+    document.getElementById('home-hello').textContent = 'Hoi Emma 👋';
+    document.getElementById('profile-avatar-btn').textContent = 'E';
+    document.getElementById('profile-overlay-avatar').textContent = 'E';
+    document.getElementById('profile-overlay-name').textContent = 'Emma';
+    userName = 'Emma';
+  }
+
+  if(isNewUser){
+    document.getElementById('challenge-title').textContent = 'Nog geen uitdaging';
+    document.getElementById('challenge-sub').textContent = 'Log je eerste producten om uitdagingen te ontgrendelen';
+    document.getElementById('challenge-ring-text').textContent = '0/5';
+    document.getElementById('challenge-ring-fill').setAttribute('stroke-dasharray','0 97.4');
+  } else {
+    document.getElementById('challenge-title').textContent = 'Wortelgroente-uitdaging';
+    document.getElementById('challenge-sub').textContent = '2 van de 5 wortelgroenten deze week gegeten — probeer bietjes of pastinaak';
+    document.getElementById('challenge-ring-text').textContent = '2/5';
+    document.getElementById('challenge-ring-fill').setAttribute('stroke-dasharray','97.4');
+    document.getElementById('challenge-ring-fill').setAttribute('stroke-dashoffset','58.4');
+  }
+  renderUsuals();
+  renderGauge();
+  renderTop10();
+  renderProgressBar();
+  renderHomeMeter();
+  renderWeekBars();
+  renderHouseholdView();
+  renderDashboardOverviewStats();
+  renderBadges();
+}
+
+/* ---------- zoeken en loggen vanaf home ---------- */
+/* ---------- gedeelde zoekfunctie (Loggen + Ontdekken) ---------- */
+function searchProducts(query, list){
+  const q = query.trim().toLowerCase();
+  const source = list || products;
+  if(q.length===0) return source;
+  return source.filter(p=>p.n.toLowerCase().includes(q));
+}
+
+function renderHomeSearch(){
+  const q = document.getElementById('home-search-input').value;
+  const resultsEl = document.getElementById('home-search-results');
+  if(q.trim().length===0){
+    resultsEl.style.display = 'none';
+    resultsEl.innerHTML = '';
+    return;
+  }
+  const matches = searchProducts(q).slice(0,6);
+  resultsEl.style.display = 'block';
+  if(matches.length===0){
+    resultsEl.innerHTML = `<div class="section-sub" style="padding:8px 4px;">Geen producten gevonden voor "${q}"</div>`;
+    return;
+  }
+  resultsEl.innerHTML = matches.map(p=>`
+    <div class="plist-item" onclick="logProductByName('${p.n}',${p.pts})">
+      <div class="plist-emoji">${p.e}</div>
+      <div style="flex:1;">
+        <div class="plist-name">${p.n}</div>
+        <div class="plist-benefit">${p.catlabel}</div>
+      </div>
+      <span class="pts-inline">+${p.pts}</span>
+    </div>`).join('');
+}
+/* ---------- centrale logfunctie ---------- */
+let logsByDay = { today: [], yesterday: [] };
+let activeLogDay = 'today';
+
+function findEmoji(name){
+  const p = products.find(x=>x.n===name); if(p) return p.e;
+  const u = usuals.find(x=>x.n===name); if(u) return u.e;
+  const d = discover.find(x=>x.n===name); if(d) return d.e;
+  return '🥗';
+}
+
+function logProduct(name, emoji, pts){
+  const dayLog = logsByDay[activeLogDay];
+  if(dayLog.find(x=>x.name===name)){
+    showToast(`${name} is al gelogd ${activeLogDay==='today' ? 'vandaag' : 'gisteren'}`);
+    return;
+  }
+  const isFirstEverForNewUser = isNewUser && logsByDay.today.length===0 && logsByDay.yesterday.length===0;
+  dayLog.push({name, emoji, pts});
+  if(activeLogDay==='today'){
+    periods.day.current = logsByDay.today.length;
+    weekBars[weekBars.length-1].count = logsByDay.today.length;
+    renderGauge();
+    renderProgressBar();
+    renderHomeMeter();
+    renderWeekBars();
+    if(periods.day.current === periods.day.goal) fireCelebration();
+  }
+  renderTodayLogList();
+  updatePointsTodayCounter();
+  if(isFirstEverForNewUser){
+    setTimeout(()=> fireBadgeCelebration('Eerste product'), 600);
+  }
+  showToast(`${name} toegevoegd: +${pts} punten`);
+}
+
+function removeFromLog(name){
+  logsByDay[activeLogDay] = logsByDay[activeLogDay].filter(x=>x.name!==name);
+  if(activeLogDay==='today'){
+    periods.day.current = logsByDay.today.length;
+    weekBars[weekBars.length-1].count = logsByDay.today.length;
+    renderGauge();
+    renderProgressBar();
+    renderHomeMeter();
+    renderWeekBars();
+  }
+  document.querySelectorAll('#usuals .tile.logged, #discover .dcard.logged').forEach(el=>{
+    if(el.querySelector('.name').textContent === name){
+      el.classList.remove('logged');
+      const checkEl = el.querySelector('.check');
+      if(checkEl) checkEl.textContent = 'Klik om te loggen';
+    }
+  });
+  renderTodayLogList();
+  updatePointsTodayCounter();
+  showToast(`${name} verwijderd`);
+}
+
+function logProductByName(name, pts){
+  logProduct(name, findEmoji(name), pts);
+  document.getElementById('home-search-input').value = '';
+  document.getElementById('home-search-results').style.display = 'none';
+  document.getElementById('home-search-results').innerHTML = '';
+}
+
+function switchLogDay(day){
+  activeLogDay = day;
+  document.querySelectorAll('.log-day-pill').forEach(c=>c.classList.remove('active'));
+  document.querySelector(`.log-day-pill[data-logday="${day}"]`).classList.add('active');
+  renderTodayLogList();
+}
+
+function renderTodayLogList(){
+  const list = logsByDay[activeLogDay];
+  document.getElementById('today-log-title').textContent = `${activeLogDay==='today' ? 'Vandaag' : 'Gisteren'} gelogd (${list.length})`;
+  const el = document.getElementById('today-log-list');
+  if(list.length===0){
+    el.innerHTML = `<div class="section-sub" style="padding:6px 4px;">Nog niets gelogd ${activeLogDay==='today' ? 'vandaag' : 'gisteren'}</div>`;
+    return;
+  }
+  el.innerHTML = list.map(item=>`
+    <div class="plist-item" style="cursor:default;">
+      <div class="plist-emoji">${item.emoji}</div>
+      <div style="flex:1;">
+        <div class="plist-name">${item.name}</div>
+        <div class="plist-benefit">+${item.pts} punten</div>
+      </div>
+      <div class="plist-quick-add" style="background:#F4E3E0;color:#B5443A;" onclick="removeFromLog('${item.name}')">✕</div>
+    </div>`).join('');
+}
+
+function updatePointsTodayCounter(){
+  const pts = logsByDay.today.reduce((sum,x)=>sum+x.pts, 0);
+  const el = document.getElementById('points-today');
+  if(el) el.textContent = `⭐ ${pts} punten vandaag`;
+}
+
+/* ---------- doel-viering ---------- */
+const celebrationMessages = [
+  'Je darmen zijn je dankbaar 💚',
+  'Mooi gevarieerd gegeten vandaag 🌈',
+  'Je microbioom groeit blij van deze diversiteit 🦠',
+  'Goed bezig — dit is precies waar het om draait 🌱'
+];
+function spawnConfetti(containerId){
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  const colors = ['#3E8562','#FF7A5C','#2C7A82','#E8A93B'];
+  for(let i=0;i<26;i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random()*100 + '%';
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDelay = (Math.random()*0.35) + 's';
+    container.appendChild(piece);
+  }
+}
+function fireCelebration(){
+  spawnConfetti('confetti-container');
+  document.getElementById('celebration-msg').textContent = celebrationMessages[Math.floor(Math.random()*celebrationMessages.length)];
+  openOverlay('celebration-overlay');
+}
+
+/* ---------- badge behaald popup ---------- */
+function fireBadgeCelebration(badgeName){
+  const badge = badges.find(b=>b.name===badgeName);
+  if(!badge) return;
+  badge.earned = true;
+  badge.timesEarned = (badge.timesEarned || 0) + 1;
+  delete badge.progress;
+  spawnConfetti('badge-confetti-container');
+  document.getElementById('badge-earned-icon').textContent = badge.icon;
+  document.getElementById('badge-earned-name').textContent = badge.name;
+  document.getElementById('badge-earned-benefit').textContent = badge.benefit;
+  openOverlay('badge-overlay');
+  renderBadges();
+}
+function simulateBadge(){
+  const locked = badges.filter(b=>!b.earned);
+  const pick = locked.length>0 ? locked[Math.floor(Math.random()*locked.length)] : badges[Math.floor(Math.random()*badges.length)];
+  fireBadgeCelebration(pick.name);
+}
+
+/* ---------- mijn persoonlijke maaltijden ---------- */
+const personalMeals = [
+  {name:'Eggs breakie', items:[{n:'Ei',e:'🥚',pts:1},{n:'Spinazie',e:'🥬',pts:1},{n:'Tomaat',e:'🍅',pts:1},{n:'Champignon',e:'🍄',pts:1}]},
+  {name:'Lunch base', items:[{n:'Komkommer',e:'🥒',pts:1},{n:'Tomaat',e:'🍅',pts:1},{n:'Spinazie',e:'🥬',pts:1}]}
+];
+function renderPersonalMeals(){
+  document.getElementById('personal-meal-list').innerHTML = personalMeals.map((m,i)=>`
+    <div class="personal-meal-card">
+      <div class="personal-meal-name">${m.name}</div>
+      <div class="personal-meal-items">${m.items.map(it=>it.e+' '+it.n).join(' · ')}</div>
+      <button class="personal-meal-log-btn" onclick="logPersonalMeal(${i})">Log nu</button>
+    </div>`).join('');
+}
+function logPersonalMeal(i){
+  const m = personalMeals[i];
+  let totalPts = 0, addedCount = 0;
+  m.items.forEach(it=>{
+    if(!logsByDay[activeLogDay].find(x=>x.name===it.n)){ addedCount++; totalPts += it.pts; }
+    logProduct(it.n, it.e, it.pts);
+  });
+  closeOverlay('personal-meal-overlay');
+  showToast(`${m.name} gelogd — ${addedCount} producten toegevoegd`);
+}
+
+/* ---------- streak vrije dag ---------- */
+let streakFreeDayUsed = false;
+function useStreakFreeDay(){
+  const el = document.getElementById('streak-free-day');
+  if(streakFreeDayUsed){
+    showToast('Je vrije dag is deze week al gebruikt');
+    return;
+  }
+  streakFreeDayUsed = true;
+  el.innerHTML = '🕊️ Vrije dag deze week: <span style="font-weight:700; color:#B5651D;">gebruikt</span>';
+  showToast('Vrije dag gebruikt — je streak blijft intact als je vandaag niet logt');
+}
+
+/* ---------- weergave: donkere modus & grotere tekst ---------- */
+let darkMode = false;
+function toggleDarkMode(){
+  darkMode = !darkMode;
+  document.querySelector('.frame').classList.toggle('dark', darkMode);
+  const btn = document.getElementById('dark-mode-toggle');
+  btn.textContent = darkMode ? 'Aan' : 'Uit';
+  btn.style.background = darkMode ? 'var(--leaf)' : '#C7CFC9';
+}
+let largeText = false;
+function toggleLargeText(){
+  largeText = !largeText;
+  document.querySelector('.frame').classList.toggle('large-text', largeText);
+  const btn = document.getElementById('large-text-toggle');
+  btn.textContent = largeText ? 'Aan' : 'Uit';
+  btn.style.background = largeText ? 'var(--leaf)' : '#C7CFC9';
+}
+
+/* ---------- naam invullen (nieuwe gebruiker) ---------- */
+/* ---------- dashboard: categorie, subcategorieën & overzicht ---------- */
+const periodDashboardData = {
+  day: {
+    catPct:{fruit:33,veg:50,herb:17},
+    vegSub:{'Bladgroenten':1,'Wortel- en knolgewassen':0,'Koolgewassen':0,'Vruchtgroenten':1,'Stengel- en stengelkruidgroenten':0,'Peulvruchten':0,'Bloeiwijze':0},
+    fruitSub:{'Citrusvruchten':0,'Tropisch en exotisch fruit':0,'Steenvruchten':0,'Pitvruchten':1,'Zacht fruit (bessen en druiven)':0},
+    statLabels:['Vandaag gegeten','Punten vandaag','Nieuw vandaag'],
+    statValues:['3','4','1'],
+    trend:'▲ +1 t.o.v. gisteren', trendPositive:true
+  },
+  week: {
+    catPct:{fruit:40,veg:45,herb:15},
+    vegSub:{'Bladgroenten':5,'Wortel- en knolgewassen':2,'Koolgewassen':1,'Vruchtgroenten':4,'Stengel- en stengelkruidgroenten':1,'Peulvruchten':0,'Bloeiwijze':0},
+    fruitSub:{'Citrusvruchten':3,'Tropisch en exotisch fruit':1,'Steenvruchten':0,'Pitvruchten':2,'Zacht fruit (bessen en druiven)':2},
+    statLabels:['Deze week','Gem. / dag','Nieuw deze week'],
+    statValues:['17','2,4','6'],
+    trend:'▲ +4 t.o.v. vorige week', trendPositive:true
+  },
+  month: {
+    catPct:{fruit:40,veg:45,herb:15},
+    vegSub:{'Bladgroenten':12,'Wortel- en knolgewassen':6,'Koolgewassen':3,'Vruchtgroenten':9,'Stengel- en stengelkruidgroenten':2,'Peulvruchten':1,'Bloeiwijze':0},
+    fruitSub:{'Citrusvruchten':7,'Tropisch en exotisch fruit':3,'Steenvruchten':1,'Pitvruchten':4,'Zacht fruit (bessen en druiven)':5},
+    statLabels:['Deze maand','Gem. / dag','Nieuw deze maand'],
+    statValues:['54','2,4','6'],
+    trend:'▼ -2 t.o.v. vorige maand', trendPositive:false
+  },
+  alltime: {
+    catPct:{fruit:38,veg:47,herb:15},
+    vegSub:{'Bladgroenten':48,'Wortel- en knolgewassen':22,'Koolgewassen':14,'Vruchtgroenten':31,'Stengel- en stengelkruidgroenten':9,'Peulvruchten':5,'Bloeiwijze':2},
+    fruitSub:{'Citrusvruchten':26,'Tropisch en exotisch fruit':11,'Steenvruchten':6,'Pitvruchten':17,'Zacht fruit (bessen en druiven)':19},
+    statLabels:['Totaal ooit','Gem. / dag sinds start','Unieke soorten'],
+    statValues:['214','1,8','62'],
+    trend:null, trendPositive:true
+  }
+};
+
+function zeroedPeriodData(period){
+  const base = periodDashboardData[period];
+  const zeroSub = obj => Object.fromEntries(Object.keys(obj).map(k=>[k,0]));
+  return {
+    catPct:{fruit:0,veg:0,herb:0},
+    vegSub: zeroSub(base.vegSub),
+    fruitSub: zeroSub(base.fruitSub),
+    statLabels: base.statLabels,
+    statValues: ['0','0','0'],
+    trend: null
+  };
+}
+
+function jumpToDiscoverSubcat(catKey, subcatName){
+  switchTab('discover');
+  activeCatFilter = catKey;
+  activeSubFilter = subcatName;
+  document.querySelectorAll('[data-cat]').forEach(c=>c.classList.toggle('active', c.dataset.cat===catKey));
+  renderSubcatFilterRow();
+  document.querySelectorAll('.subcat-filter-pill').forEach(c=>{
+    c.classList.toggle('active', c.dataset.subcat===subcatName);
+  });
+  renderProducts();
+}
+
+function renderDashboardOverviewStats(){
+  const data = isNewUser ? zeroedPeriodData(activePeriod) : periodDashboardData[activePeriod];
+
+  ['fruit','veg','herb'].forEach(k=>{
+    document.getElementById(`cat-fill-${k}`).style.width = data.catPct[k] + '%';
+    document.getElementById(`cat-pct-${k}`).textContent = data.catPct[k] + '%';
+  });
+
+  document.getElementById('subcat-veg-row').innerHTML = Object.entries(data.vegSub).map(([name,count])=>
+    `<span class="pill subcat-pill" onclick="jumpToDiscoverSubcat('veg','${name}')">${name} · ${count}</span>`
+  ).join('');
+  document.getElementById('subcat-fruit-row').innerHTML = Object.entries(data.fruitSub).map(([name,count])=>
+    `<span class="pill subcat-pill" onclick="jumpToDiscoverSubcat('fruit','${name}')">${name} · ${count}</span>`
+  ).join('');
+
+  document.getElementById('stat-total-lbl').textContent = data.statLabels[0];
+  document.getElementById('stat-avg-lbl').textContent = data.statLabels[1];
+  document.getElementById('stat-new-lbl').textContent = data.statLabels[2];
+  document.getElementById('stat-total').textContent = data.statValues[0];
+  document.getElementById('stat-avg').textContent = data.statValues[1];
+  document.getElementById('stat-new').textContent = data.statValues[2];
+
+  const trendEl = document.getElementById('gauge-trend');
+  if(!data.trend){
+    trendEl.style.display = 'none';
+  } else {
+    trendEl.style.display = 'block';
+    trendEl.textContent = data.trend;
+    trendEl.style.color = data.trendPositive ? 'var(--leaf-dark)' : '#B5443A';
+  }
+}
+
+/* ---------- lid detail ---------- */
+function openMemberDetail(name){
+  const av = memberAvatars[name] || {emoji:'🙂',color:'#3E8562'};
+  const weekData = household.week.find(m=>m.name===name);
+  document.getElementById('member-detail-avatar').style.background = av.color;
+  document.getElementById('member-detail-avatar').textContent = av.emoji;
+  document.getElementById('member-detail-name').textContent = name;
+  document.getElementById('member-detail-meta').textContent = `🔥 ${weekData ? weekData.streak : '-'} dagen op rij · ${memberLastActive[name] || ''}`;
+  const logs = memberRecentLogs[name] || [];
+  document.getElementById('member-detail-log').innerHTML = logs.length===0
+    ? `<div class="section-sub" style="padding:6px 4px;">Nog niets gelogd deze week</div>`
+    : logs.map(it=>`
+      <div class="plist-item" style="cursor:default;">
+        <div class="plist-emoji">${it.e}</div>
+        <div style="flex:1;"><div class="plist-name">${it.n}</div></div>
+      </div>`).join('');
+  openOverlay('member-detail-overlay');
+}
+
+/* ---------- groep-doel ---------- */
+function renderHouseholdGoal(){
+  const pct = Math.min(groupChallenge.current / groupChallenge.target, 1) * 100;
+  document.getElementById('household-goal-title').textContent = `${groupChallenge.icon} ${groupChallenge.name} — samen doel`;
+  document.getElementById('household-goal-fraction').textContent = `${groupChallenge.current} / ${groupChallenge.target}`;
+  document.getElementById('household-goal-fill').style.width = pct + '%';
+  document.getElementById('household-goal-fill').style.background = pct>=100
+    ? 'linear-gradient(90deg,#3E8562,#2E6B4C)' : 'linear-gradient(90deg,#E8A93B,#D69433)';
+}
+function selectGroupChallenge(id){
+  const c = challenges.find(x=>x.id===id);
+  groupChallenge = { id:c.id, icon:c.icon, name:c.name, target:c.target, current: Math.round(c.target*0.6) };
+  renderHouseholdGoal();
+  renderChallengeList();
+  showToast(`${c.name} is nu de groepschallenge`);
+}
+
+/* ---------- groep beheren ---------- */
+function renderManageHousehold(){
+  document.getElementById('manage-household-members').innerHTML = householdMembers.map(name=>{
+    const av = memberAvatars[name] || {emoji:'🙂',color:'#3E8562'};
+    return `
+    <div class="member-row" style="cursor:default;">
+      <div class="avatar" style="background:${av.color};">${av.emoji}</div>
+      <div style="flex:1;"><div class="member-name">${name}</div></div>
+      <div class="plist-quick-add" style="background:#F4E3E0;color:#B5443A;" onclick="showToast('${name} zou verwijderd worden uit het groep')">✕</div>
+    </div>`;
+  }).join('');
+}
+function saveHouseholdName(){
+  const val = document.getElementById('manage-household-name-input').value.trim();
+  if(!val) return;
+  document.getElementById('active-household-name').textContent = val;
+  showToast('Groepsnaam opgeslagen');
+}
+
+/* ---------- groep wisselen ---------- */
+function renderHouseholdSwitchList(){
+  document.getElementById('household-switch-list').innerHTML = myHouseholds.map(h=>`
+    <div class="challenge-pick-card" style="cursor:pointer; align-items:center;" onclick="switchHousehold('${h.id}')">
+      <div class="challenge-pick-icon">${h.emoji}</div>
+      <div style="flex:1;">
+        <div class="challenge-pick-name">${h.name} ${h.id===activeHouseholdId ? '✓' : ''}</div>
+        <div class="challenge-pick-desc">${h.sub}</div>
+      </div>
+    </div>`).join('');
+}
+function switchHousehold(id){
+  activeHouseholdId = id;
+  const data = householdDatasets[id];
+
+  household = data.leaderboard;
+  householdMembers = data.members;
+  memberAvatars = data.avatars;
+  memberLastActive = data.lastActive;
+  memberRecentLogs = data.recentLogs;
+  groupChallenge = data.groupChallenge;
+  sharedMealHistory = data.sharedMealHistory;
+
+  document.getElementById('active-household-name').textContent = data.name;
+  document.getElementById('active-household-sub').textContent = data.sub;
+  document.querySelector('.group-avatar').textContent = data.emoji;
+  document.getElementById('manage-household-name-input').value = data.name;
+
+  activeLeaderboardKey = 'week';
+  document.querySelectorAll('[data-lb]').forEach(c=>c.classList.toggle('active', c.dataset.lb==='week'));
+  renderHousehold('week');
+  renderHouseholdGoal();
+  renderManageHousehold();
+  renderSharedMealHistory();
+  renderHouseholdSwitchList();
+
+  closeOverlay('household-switch-overlay');
+  showToast(`Gewisseld naar ${data.name}`);
+}
+
+/* ---------- gedeelde maaltijdgeschiedenis ---------- */
+function renderSharedMealHistory(){
+  document.getElementById('shared-meal-history').innerHTML = sharedMealHistory.map(m=>`
+    <div class="personal-meal-card">
+      <div class="personal-meal-name">${m.by} deelde een maaltijd</div>
+      <div class="personal-meal-items">${m.items} · voor ${m.forWho}</div>
+      <div style="font-size:10.5px; color:var(--ink-soft); margin-top:2px;">${m.when}</div>
+    </div>`).join('');
+}
+
+/* ---------- household empty state ---------- */
+function renderHouseholdView(){
+  document.getElementById('household-empty').style.display = isNewUser ? 'block' : 'none';
+  document.getElementById('household-existing').style.display = isNewUser ? 'none' : 'block';
+}
+
+/* ---------- household ---------- */
+function renderHousehold(key){
+  const list = household[key];
+  const unit = key.includes('improved') ? '%' : 'pt';
+  document.getElementById('household-list').innerHTML = list.map((m,i)=>{
+    let gapText;
+    if(i===0){
+      const margin = list.length>1 ? (m.pts - list[1].pts) : 0;
+      gapText = list.length>1 ? `👑 ${margin}${unit} voorsprong op de rest` : '👑 Aan de leiding';
+    } else {
+      const needed = list[i-1].pts - m.pts;
+      gapText = `${needed}${unit} tot plek ${i}`;
+    }
+    return `
+    <div class="member-row" onclick="openMemberDetail('${m.name}')" style="cursor:pointer;">
+      <div class="rank">${i+1}</div>
+      <div class="avatar" style="background:${m.color};">${m.emoji}</div>
+      <div>
+        <div class="member-name">${m.name}</div>
+        <div class="member-meta">${m.meta ? m.meta : '🔥 '+m.streak+' dagen op rij'} · ${memberLastActive[m.name]||''}</div>
+        <div class="member-meta" style="color:${i===0 ? 'var(--gold)' : 'var(--leaf-dark)'}; font-weight:700; margin-top:1px;">${gapText}</div>
+      </div>
+      <div class="member-score">
+        <div class="pts">${m.meta ? '+'+m.pts+'%' : m.pts+' pt'}</div>
+        <div class="lbl">${key.includes('improved') ? 'verbeterd' : (key==='week'?'week':key==='month'?'maand':'jaar')}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- discover / product list ---------- */
+const subcatOptions = {
+  fruit: ['Citrusvruchten','Tropisch en exotisch fruit','Steenvruchten','Pitvruchten','Zacht fruit (bessen en druiven)'],
+  veg: ['Wortel- en knolgewassen','Bladgroenten','Koolgewassen','Stengel- en stengelkruidgroenten','Vruchtgroenten','Peulvruchten','Bloeiwijze'],
+  herb: ['Schermbloemigen','Lipbloemigen','Lookfamilie']
+};
+let activeCatFilter = 'all';
+let activeSubFilter = 'all';
+let activeSort = 'az';
+
+let activeDiscoverQuery = '';
+let favoriteProducts = new Set();
+let showFavoritesOnly = false;
+function toggleFavorite(name){
+  if(favoriteProducts.has(name)){ favoriteProducts.delete(name); showToast(`${name} verwijderd uit favorieten`); }
+  else { favoriteProducts.add(name); showToast(`${name} toegevoegd aan favorieten`); }
+  renderProducts();
+}
+function toggleFavoritesOnly(){
+  showFavoritesOnly = !showFavoritesOnly;
+  document.getElementById('favorites-filter-chip').classList.toggle('active', showFavoritesOnly);
+  renderProducts();
+}
+function getFilteredProducts(){
+  let list = activeCatFilter==='all' ? products : products.filter(p=>p.cat===activeCatFilter);
+  if(activeSubFilter !== 'all'){
+    list = list.filter(p=>p.catlabel===activeSubFilter);
+  }
+  if(activeDiscoverQuery.trim().length>0){
+    list = searchProducts(activeDiscoverQuery, list);
+  }
+  if(showFavoritesOnly){
+    list = list.filter(p=>favoriteProducts.has(p.n));
+  }
+  if(activeSort==='never'){
+    list = list.filter(p=>p.timesLogged===0);
+  }
+  if(activeSort==='season'){
+    list = list.filter(p=>p.inSeizoen);
+  }
+  list = [...list];
+  if(activeSort==='az') list.sort((a,b)=>a.n.localeCompare(b.n));
+  if(activeSort==='za') list.sort((a,b)=>b.n.localeCompare(a.n));
+  if(activeSort==='most') list.sort((a,b)=>b.timesLogged-a.timesLogged);
+  if(activeSort==='least') list.sort((a,b)=>a.timesLogged-b.timesLogged);
+  return list;
+}
+function handleDiscoverSearch(val){
+  activeDiscoverQuery = val;
+  renderProducts();
+}
+
+function renderSubcatFilterRow(){
+  const opts = subcatOptions[activeCatFilter];
+  const row = document.getElementById('subcat-filter-row');
+  if(!opts || opts.length===0){
+    row.style.display = 'none';
+    row.innerHTML = '';
+    return;
+  }
+  row.style.display = 'flex';
+  row.innerHTML = `<span class="pill subcat-filter-pill active" data-subcat="all">Alle</span>` +
+    opts.map(o=>`<span class="pill subcat-filter-pill" data-subcat="${o}">${o}</span>`).join('');
+  row.querySelectorAll('.subcat-filter-pill').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      row.querySelectorAll('.subcat-filter-pill').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      activeSubFilter = chip.dataset.subcat;
+      renderProducts();
+    });
+  });
+}
+
+function renderProducts(){
+  const list = getFilteredProducts();
+  const showCount = activeSort==='most' || activeSort==='least';
+  const el = document.getElementById('plist');
+  if(list.length===0){
+    el.innerHTML = `<div class="section-sub" style="padding:16px 4px; text-align:center;">Geen producten gevonden${activeDiscoverQuery ? ` voor "${activeDiscoverQuery}"` : ''}</div>`;
+    return;
+  }
+  el.innerHTML = list.map((p,i)=>{
+    const isFav = favoriteProducts.has(p.n);
+    const tags = [`<span class="plist-cat">${p.catlabel}</span>`];
+    if(p.timesLogged===0) tags.push(`<span class="plist-cat" style="background:#FFF3E0;color:#B5651D;">🆕 Nooit geprobeerd</span>`);
+    if(p.inSeizoen) tags.push(`<span class="plist-cat" style="background:#F1FAF3;color:var(--leaf-dark);">🗓️ In seizoen</span>`);
+    return `
+    <div class="plist-item" onclick="openProductDetail(${i})">
+      <div class="plist-emoji">${p.e}</div>
+      <div style="flex:1; min-width:0;">
+        <div class="plist-name">${p.n}</div>
+        <div class="plist-benefit">${showCount ? `${p.timesLogged}× gegeten` : p.b}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;">${tags.join('')}</div>
+      </div>
+      <div class="plist-right" style="flex-direction:column; align-items:flex-end; gap:6px;">
+        <div onclick="event.stopPropagation(); toggleFavorite('${p.n}')" style="font-size:16px; cursor:pointer; color:${isFav ? '#E8A93B' : 'var(--ink-soft)'};">${isFav ? '★' : '☆'}</div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="pts-inline">+${p.pts}</span>
+          <div class="plist-quick-add" onclick="event.stopPropagation(); logProductByName('${p.n}',${p.pts})">+</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function openProductDetail(i){
+  const list = getFilteredProducts();
+  const p = list[i];
+  const tierLabel = p.tier==='common' ? 'veelvoorkomend' : p.tier==='seasonal' ? 'in seizoen' : 'zeldzaam';
+  document.getElementById('pd-emoji').textContent = p.e;
+  document.getElementById('pd-name').textContent = p.n;
+  document.getElementById('pd-sub').textContent = p.catlabel;
+  document.getElementById('pd-points').textContent = `+${p.pts} punten (${tierLabel}) · +5 bonus als dit nieuw voor je is`;
+  document.getElementById('pd-season').textContent = p.season;
+  document.getElementById('pd-microbiome').textContent = p.microbioom;
+  document.getElementById('pd-benefit1').textContent = p.b;
+  document.getElementById('pd-benefit2').textContent = p.b2;
+  document.getElementById('pd-add-btn').onclick = ()=>{
+    closeOverlay('pd-overlay');
+    logProduct(p.n, p.e, p.pts);
+  };
+  openOverlay('pd-overlay');
+}
+
+/* ---------- badges ---------- */
+function badgeProgressForNewUser(b){
+  if(b.progress && /^\d+\/\d+$/.test(b.progress)){
+    return b.progress.replace(/^\d+/, '0');
+  }
+  return 'Nog niet behaald';
+}
+function renderBadges(){
+  if(isNewUser){
+    document.getElementById('badge-count').textContent = `0 van ${badges.length} behaald`;
+    document.getElementById('badge-grid').innerHTML = badges.map(b=>`
+      <div class="badge-card locked">
+        <div class="badge-icon">🔒</div>
+        <div class="badge-name">${b.name}</div>
+        <div class="badge-progress">${badgeProgressForNewUser(b)}</div>
+      </div>`).join('');
+    return;
+  }
+  const earnedCount = badges.filter(b=>b.earned).length;
+  document.getElementById('badge-count').textContent = `${earnedCount} van ${badges.length} behaald`;
+  document.getElementById('badge-grid').innerHTML = badges.map(b=>`
+    <div class="badge-card ${b.earned ? '' : 'locked'}">
+      ${b.earned && b.timesEarned > 1 ? `<div class="badge-counter">×${b.timesEarned}</div>` : ''}
+      <div class="badge-icon">${b.earned ? b.icon : '🔒'}</div>
+      <div class="badge-name">${b.name}</div>
+      <div class="badge-progress">${b.earned ? 'Behaald' : b.progress}</div>
+    </div>`).join('');
+}
+
+/* ---------- home mini-meter (week als uitgangspositie) ---------- */
+function renderHomeMeter(){
+  const p = periods.week;
+  const current = isNewUser ? 0 : p.current;
+  const pct = Math.min(current / p.goal, 1);
+  const circumference = 2 * Math.PI * 16; // ≈ 100.5
+  document.getElementById('home-meter-ring').setAttribute('stroke-dasharray', `${pct*circumference} ${circumference}`);
+  document.getElementById('home-meter-text').textContent = isNewUser ? 'Nog geen data deze week' : `${current} van ${p.goal} deze week`;
+  document.getElementById('home-meter-sub').textContent = isNewUser ? 'Log je eerste product om te starten' : `${Math.round(pct*100)}% van je weekdoel`;
+}
+
+/* ---------- alternatieve visualisatie: voortgangsbalk ---------- */
+function renderProgressBar(){
+  const p = periods[activePeriod];
+  if(!p) return;
+  const current = isNewUser ? 0 : p.current;
+  const scaleMax = p.goal * GAUGE_SCALE;
+  const clamped = Math.min(current, scaleMax);
+  const goalReached = current >= p.goal;
+  const fillPct = clamped / scaleMax * 100;
+
+  document.getElementById('bar-current').textContent = current;
+  document.getElementById('bar-goal-text').textContent = `van ${p.goal} producten`;
+  const fillEl = document.getElementById('bar-fill');
+  fillEl.style.width = fillPct + '%';
+  fillEl.style.background = goalReached ? 'linear-gradient(90deg,#3E8562,#2E6B4C)' : 'linear-gradient(90deg,#E8A93B,#D69433)';
+  document.getElementById('bar-overfill').style.opacity = 0;
+}
+
+document.querySelectorAll('[data-viz]').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-viz]').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    const v = chip.dataset.viz;
+    document.getElementById('viz-gauge').style.display = v==='gauge' ? '' : 'none';
+    document.getElementById('viz-bar').style.display = v==='bar' ? '' : 'none';
+    if(v==='bar') renderProgressBar();
+  });
+});
+
+/* ---------- gauge ---------- */
+const GAUGE_LEN = 270;
+const GAUGE_SCALE = 1.2;
+function renderGauge(){
+  const gaugeCard = document.querySelector('.gauge-card');
+  if(activePeriod === 'alltime'){ gaugeCard.style.display = 'none'; return; }
+  gaugeCard.style.display = '';
+
+  const p = periods[activePeriod];
+  const current = isNewUser ? 0 : p.current;
+  const scaleMax = p.goal * GAUGE_SCALE;
+  const clamped = Math.min(current, scaleMax);
+  const goalReached = current >= p.goal;
+
+  const fillPct = clamped / scaleMax;
+  const fillColor = goalReached ? '#2E6B4C' : '#E8A93B';
+  const fillEl = document.getElementById('gauge-fill');
+  fillEl.setAttribute('stroke', fillColor);
+  fillEl.setAttribute('stroke-dasharray', `${fillPct*GAUGE_LEN} ${GAUGE_LEN}`);
+  document.getElementById('gauge-overfill').style.opacity = 0;
+
+  const markerAngle = Math.PI - (p.goal/scaleMax) * Math.PI;
+  const cx = 100 + 86*Math.cos(markerAngle);
+  const cy = 104 - 86*Math.sin(markerAngle);
+  document.getElementById('gauge-marker').setAttribute('cx', cx);
+  document.getElementById('gauge-marker').setAttribute('cy', cy);
+
+  document.getElementById('gauge-period-label').textContent = p.label;
+  document.getElementById('gauge-current').textContent = current;
+  document.getElementById('gauge-goal-text').textContent = `van je doel van ${p.goal} producten`;
+
+  const status = document.getElementById('gauge-status');
+  if(isNewUser){
+    status.textContent = 'Begin vandaag met je eerste product!';
+    status.className = 'gauge-status under';
+  } else if(current >= p.goal){
+    status.textContent = `🎉 Doel gehaald! +${current - p.goal} extra`;
+    status.className = 'gauge-status over';
+  } else {
+    status.textContent = `Nog ${p.goal - current} te gaan`;
+    status.className = 'gauge-status under';
+  }
+  document.getElementById('goal-label').textContent = `Doel: ${p.goal} / ${p.unit}`;
+  document.getElementById('gauge-mission-line').textContent = isNewUser
+    ? 'Log je eerste product om deze reis te starten'
+    : `${current} verschillende soorten voeden ${current} verschillende bacteriefamilies`;
+}
+document.getElementById('goal-minus').addEventListener('click', ()=>{
+  const p = periods[activePeriod];
+  if(!p) return;
+  p.goal = Math.max(1, p.goal - (activePeriod==='day'?1:5));
+  renderGauge();
+  renderProgressBar();
+  if(activePeriod==='day') renderWeekBars();
+});
+document.getElementById('goal-plus').addEventListener('click', ()=>{
+  const p = periods[activePeriod];
+  if(!p) return;
+  p.goal = p.goal + (activePeriod==='day'?1:5);
+  renderGauge();
+  renderProgressBar();
+  if(activePeriod==='day') renderWeekBars();
+});
+document.querySelectorAll('[data-subview]').forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-subview]').forEach(o=>o.classList.remove('active'));
+    opt.classList.add('active');
+    const sub = opt.dataset.subview;
+    document.getElementById('dash-overview').style.display = sub==='overview' ? '' : 'none';
+    document.getElementById('dash-performance').style.display = sub==='performance' ? '' : 'none';
+  });
+});
+
+document.querySelectorAll('.period-opt[data-period]').forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    document.querySelectorAll('.period-opt[data-period]').forEach(o=>o.classList.remove('active'));
+    opt.classList.add('active');
+    activePeriod = opt.dataset.period;
+    renderGauge();
+    renderTop10();
+    renderDashboardOverviewStats();
+    renderWeekBars();
+    const activeViz = document.querySelector('[data-viz].active').dataset.viz;
+    if(activeViz==='bar') renderProgressBar();
+  });
+});
+
+/* ---------- top10 ---------- */
+function renderTop10(){
+  const container = document.getElementById('top10-list');
+  if(isNewUser){
+    container.innerHTML = `<div class="empty-note">Nog geen geschiedenis — begin met loggen om hier je meest gegeten producten te zien</div>`;
+    return;
+  }
+  const list = top10[activePeriod];
+  const maxCount = list[0].count;
+  container.innerHTML = list.map((p,i)=>`
+    <div class="top10-row">
+      <div class="top10-rank">${i+1}</div>
+      <div class="top10-emoji">${p.e}</div>
+      <div class="top10-name">${p.n}</div>
+      <div class="top10-track"><div class="top10-fill" style="width:${(p.count/maxCount)*100}%;"></div></div>
+      <div class="top10-count">${p.count}×</div>
+    </div>`).join('');
+}
+
+/* ---------- challenges ---------- */
+function renderChallengeList(){
+  const themes = [...new Set(challenges.map(c=>c.theme))];
+  let html = '';
+  themes.forEach(theme=>{
+    html += `<div class="challenge-theme-header">${theme}</div>`;
+    challenges.filter(c=>c.theme===theme).forEach(c=>{
+      const isIndividualActive = c.id===activeChallengeId;
+      const isGroupActive = c.id===groupChallenge.id;
+      let statusLabel = 'Kies deze challenge';
+      let statusClass = '';
+      if(isIndividualActive && isGroupActive){ statusLabel = '✓ Actief (jij + groep)'; statusClass = 'active'; }
+      else if(isIndividualActive){ statusLabel = '✓ Actief voor jou'; statusClass = 'active'; }
+      else if(isGroupActive){ statusLabel = '✓ Actief voor je groep'; statusClass = 'active'; }
+      html += `
+      <div class="challenge-pick-card">
+        <div class="challenge-pick-icon">${c.icon}</div>
+        <div style="flex:1;">
+          <div class="challenge-pick-name">${c.name}</div>
+          <div class="challenge-pick-desc">${c.desc}</div>
+          <div class="challenge-pick-desc" style="color:var(--ink-soft);">Periode: ${c.period==='week'?'wekelijks':'maandelijks'} · ${c.demoProgress}/${c.target} nu</div>
+          <button class="challenge-pick-btn ${statusClass}" onclick="openChallengeScope('${c.id}')">${statusLabel}</button>
+        </div>
+      </div>`;
+    });
+  });
+  document.getElementById('challenge-list').innerHTML = html;
+}
+
+function openChallengeScope(id){
+  pendingChallengeId = id;
+  const c = challenges.find(x=>x.id===id);
+  document.getElementById('scope-challenge-icon').textContent = c.icon;
+  document.getElementById('scope-challenge-name').textContent = c.name;
+  openOverlay('challenge-scope-overlay');
+}
+function confirmChallengeScope(scope){
+  closeOverlay('challenge-scope-overlay');
+  if(scope==='individual') selectChallenge(pendingChallengeId);
+  else selectGroupChallenge(pendingChallengeId);
+}
+function renderDashChallenge(){
+  const c = challenges.find(x=>x.id===activeChallengeId);
+  if(!c) return;
+  document.getElementById('dash-challenge-icon').textContent = c.icon;
+  document.getElementById('dash-challenge-name').textContent = c.name;
+  document.getElementById('dash-challenge-progress').textContent = `${c.demoProgress} van de ${c.target} — tik voor alle challenges`;
+}
+function selectChallenge(id){
+  activeChallengeId = id;
+  const c = challenges.find(x=>x.id===id);
+  document.getElementById('challenge-title').textContent = c.name;
+  document.getElementById('challenge-sub').textContent = `${c.demoProgress} van de ${c.target} — ${c.desc.toLowerCase()}`;
+  document.getElementById('challenge-ring-text').textContent = `${c.demoProgress}/${c.target}`;
+  const pct = Math.min(c.demoProgress/c.target,1);
+  const circumference = 97.4;
+  document.getElementById('challenge-ring-fill').setAttribute('stroke-dasharray', `${pct*circumference} ${circumference}`);
+  document.getElementById('challenge-ring-fill').setAttribute('stroke-dashoffset','0');
+  renderChallengeList();
+  renderDashChallenge();
+  closeOverlay('challenges-overlay');
+  showToast(`${c.name} is nu je actieve challenge`);
+}
+
+/* ---------- resultaat delen ---------- */
+function openShareOverlay(){
+  const current = document.getElementById('gauge-current').textContent;
+  const goalText = document.getElementById('gauge-goal-text').textContent;
+  const periodLabel = document.getElementById('gauge-period-label').textContent;
+  let msg;
+  if(activePeriod==='alltime'){
+    msg = `🌱 Ik gebruik Plenty om gevarieerder te eten — al ${periodDashboardData.alltime.statValues[2]} unieke soorten geprobeerd!`;
+  } else {
+    const p = periods[activePeriod];
+    const pct = p ? Math.round((parseInt(current)/p.goal)*100) : null;
+    msg = `🌱 ${periodLabel}: ${current} ${goalText} gelogd op Plenty${pct!==null ? ` — ${pct}% van mijn doel!` : ''}`;
+  }
+  document.getElementById('share-preview-text').textContent = msg;
+  document.getElementById('share-whatsapp-link').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  openOverlay('share-overlay');
+}
+
+/* ---------- pushmelding simulatie ---------- */
+let notifPrefs = { daily:true, challenges:true, household:true };
+function toggleNotifPref(key){
+  notifPrefs[key] = !notifPrefs[key];
+  const btn = document.querySelector(`.notif-toggle[data-notif="${key}"]`);
+  btn.textContent = notifPrefs[key] ? 'Aan' : 'Uit';
+  btn.style.background = notifPrefs[key] ? 'var(--leaf)' : '#C7CFC9';
+  showToast(`Meldingen "${btn.closest('.pts-legend-row').querySelector('.pts-legend-txt').textContent}" ${notifPrefs[key] ? 'aangezet' : 'uitgezet'}`);
+}
+
+const pushVariants = [
+  {
+    cat:'daily', icon:'📅', title:'Plenty · Dagelijkse herinnering',
+    body:'Je hebt vandaag nog niets gelogd — voeg een product toe om je streak te behouden!',
+    action:()=>{ switchTab('home'); }
+  },
+  {
+    cat:'challenges', icon:'🎯', title:'Plenty · Nieuwe challenge',
+    body:'🌍 Deze week: Earth Challenge — probeer 5 wortel- en knolgewassen. Tik om te bekijken.',
+    action:()=>{ switchTab('home'); openOverlay('challenges-overlay'); }
+  },
+  {
+    cat:'household', icon:'🏡', title:'Plenty · Tom logde voor jou',
+    body:'Tom heeft een gedeelde maaltijd gelogd met tomaat, spinazie en ei namens jou. Tik om te bekijken.',
+    action:()=>{ switchTab('house'); }
+  }
+];
+let pushIndex = 0;
+function simulatePush(){
+  const banner = document.getElementById('push-banner');
+  let attempts = 0;
+  let v = pushVariants[pushIndex % pushVariants.length];
+  while(!notifPrefs[v.cat] && attempts < pushVariants.length){
+    pushIndex++;
+    v = pushVariants[pushIndex % pushVariants.length];
+    attempts++;
+  }
+  if(!notifPrefs[v.cat]){
+    showToast('Al je meldingen staan uit — zet er eentje aan in je profiel');
+    return;
+  }
+  pushIndex++;
+  document.getElementById('push-icon-emoji').textContent = v.icon;
+  document.getElementById('push-title').textContent = v.title;
+  document.getElementById('push-body').textContent = v.body;
+  banner.onclick = ()=>{ banner.classList.remove('show'); v.action(); };
+  banner.classList.add('show');
+  clearTimeout(window._pushTimer);
+  window._pushTimer = setTimeout(()=>{ banner.classList.remove('show'); }, 4000);
+}
+
+/* ---------- overlays: generic open/close ---------- */
+function openOverlay(id){ document.getElementById(id).classList.add('show'); }
+function closeOverlay(id){ document.getElementById(id).classList.remove('show'); }
+function closeOnBackdrop(e,id){ if(e.target.id===id) closeOverlay(id); }
+
+/* ---------- onboarding ---------- */
+let obStep = 0;
+let userName = null;
+function setUserName(name){
+  userName = name;
+  document.getElementById('home-hello').textContent = `Hoi ${name} 👋`;
+  document.getElementById('profile-avatar-btn').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('profile-overlay-avatar').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('profile-overlay-name').textContent = name;
+}
+function obShow(step){
+  for(let i=0;i<4;i++){
+    document.getElementById(`ob-slide-${i}`).style.display = i===step ? 'block' : 'none';
+    document.getElementById(`ob-dot-${i}`).style.background = i===step ? 'var(--leaf)' : 'var(--line)';
+  }
+  document.getElementById('ob-next-btn').textContent = step===3 ? 'Aan de slag' : 'Volgende';
+  document.getElementById('ob-skip-btn').style.display = step===0 ? 'none' : 'block';
+}
+function obNext(){
+  if(obStep===0){
+    const val = document.getElementById('ob-name-input').value.trim();
+    if(!val){ showToast('Vul eerst je naam in om verder te gaan'); return; }
+    setUserName(val);
+  }
+  if(obStep < 3){ obStep++; obShow(obStep); }
+  else { closeOverlay('onboarding-overlay'); }
+}
+function obSkip(){ closeOverlay('onboarding-overlay'); }
+
+/* ---------- voice logging overlay ---------- */
+function openVoiceOverlay(){
+  document.getElementById('voice-listening').style.display = 'block';
+  document.getElementById('voice-result').style.display = 'none';
+  openOverlay('voice-overlay');
+  setTimeout(()=>{
+    document.getElementById('voice-listening').style.display = 'none';
+    document.getElementById('voice-result').style.display = 'block';
+  }, 1300);
+}
+function confirmVoiceLog(){
+  closeOverlay('voice-overlay');
+  const items = [
+    {name:'Tomaat', pts: usuals.find(u=>u.n==='Tomaat')?.pts || 1},
+    {name:'Spinazie', pts: usuals.find(u=>u.n==='Spinazie')?.pts || 1}
+  ];
+  items.forEach(it=> logProduct(it.name, findEmoji(it.name), it.pts));
+  showToast('2 producten toegevoegd via spraak');
+}
+
+/* ---------- shared meal builder overlay ---------- */
+const mealProductOptions = usuals.concat([{n:'Ei',e:'🥚'},{n:'Champignon',e:'🍄'},{n:'Basilicum',e:'🌿'},{n:'Avocado',e:'🥑'}]);
+function openMealBuilder(){
+  mealSelection = new Set();
+  document.getElementById('meal-products').innerHTML = mealProductOptions.map((p,i)=>`
+    <div class="tile" id="meal-tile-${i}" onclick="toggleMealProduct(${i})">
+      <span class="emoji">${p.e}</span>
+      <div class="name">${p.n}</div>
+      <div class="check">✓ erin</div>
+    </div>`).join('');
+  document.getElementById('meal-members').innerHTML = householdMembers.map((m,i)=>`
+    <div class="member-check-row">
+      <input type="checkbox" id="meal-member-${i}" checked>
+      <label for="meal-member-${i}" style="font-size:13px;font-weight:600;color:var(--ink);">${m}</label>
+    </div>`).join('');
+  document.getElementById('meal-template-name').value = '';
+  openOverlay('meal-overlay');
+}
+function toggleMealProduct(i){
+  const el = document.getElementById(`meal-tile-${i}`);
+  el.classList.toggle('logged');
+  if(el.classList.contains('logged')) mealSelection.add(i); else mealSelection.delete(i);
+}
+function confirmMeal(){
+  const memberCount = householdMembers.filter((m,i)=>document.getElementById(`meal-member-${i}`).checked).length;
+  const templateName = document.getElementById('meal-template-name').value.trim();
+  closeOverlay('meal-overlay');
+  let msg = `Maaltijd toegevoegd voor ${memberCount} ${memberCount===1?'lid':'leden'}`;
+  if(templateName) msg += ` · opgeslagen als "${templateName}"`;
+  showToast(msg);
+}
+
+/* ---------- toast ---------- */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ---------- tab navigation ---------- */
+function switchTab(screen){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelector(`.tab[data-screen="${screen}"]`).classList.add('active');
+  document.getElementById('screen-'+screen).classList.add('active');
+}
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=> switchTab(tab.dataset.screen));
+});
+
+/* ---------- household leaderboard filter ---------- */
+document.querySelectorAll('[data-lb]').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-lb]').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    activeLeaderboardKey = chip.dataset.lb;
+    renderHousehold(chip.dataset.lb);
+  });
+});
+
+/* ---------- product filter ---------- */
+document.querySelectorAll('.sort-pill').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('.sort-pill').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    activeSort = chip.dataset.sort;
+    renderProducts();
+  });
+});
+
+document.querySelectorAll('[data-cat]').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-cat]').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    activeCatFilter = chip.dataset.cat;
+    activeSubFilter = 'all';
+    renderSubcatFilterRow();
+    renderProducts();
+  });
+});
+
+/* ---------- init ---------- */
+document.getElementById('usuals-title').style.display = 'flex';
+document.getElementById('usuals-freq-sub').style.display = 'block';
+document.getElementById('usuals-sub').style.display = 'none';
+renderUsuals();
+renderDiscover();
+renderHousehold('week');
+renderHouseholdGoal();
+renderManageHousehold();
+renderHouseholdSwitchList();
+renderSharedMealHistory();
+renderHouseholdView();
+renderDashboardOverviewStats();
+renderProducts();
+renderBadges();
+renderChallengeList();
+renderDashChallenge();
+renderHomeMeter();
+renderTodayLogList();
+updatePointsTodayCounter();
+renderPersonalMeals();
+renderGauge();
+renderTop10();
+renderWeekBars();
+renderProgressBar();
+obShow(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #f6f8f1;
+  --bg-card: #ffffff;
+  --ink: #1e2a20;
+  --ink-soft: #6b7a6e;
+  --leaf: #3e8562;
+  --leaf-dark: #2e6b4c;
+  --coral: #ff7a5c;
+  --teal: #2c7a82;
+  --gold: #e8a93b;
+  --cat-fruit: #e8823d;
+  --cat-veg: #3e7cb1;
+  --cat-herb: #8b5fbf;
+  --line: #e7ede4;
+  --shadow: 0 8px 24px rgba(30, 42, 32, 0.08);
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+}
+
+html.dark {
+  --bg-app: #131d17;
+  --bg-card: #1d2b22;
+  --ink: #eff5f0;
+  --ink-soft: #90a398;
+  --line: #2c3b31;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+html.large-text {
+  font-size: 118%;
+}
+
+@theme inline {
+  --color-bg-app: var(--bg-app);
+  --color-bg-card: var(--bg-card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-dark: var(--leaf-dark);
+  --color-coral: var(--coral);
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
+  --color-cat-fruit: var(--cat-fruit);
+  --color-cat-veg: var(--cat-veg);
+  --color-cat-herb: var(--cat-herb);
+  --color-line: var(--line);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-sora);
+}
+
+body {
+  background: var(--bg-app);
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
