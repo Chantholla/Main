@@ -75,6 +75,12 @@ te testen, zonder iets de cloud in te hoeven:
 1. **Zelfde wifi-netwerk**: start de dev-server en deel je lokale IP, bijvoorbeeld
    `http://192.168.1.23:3000` (te vinden met `ipconfig`/`ifconfig`, of Next.js print het
    "Network" adres zelf bij het starten van `npm run dev`).
+
+   **Belangrijk**: Next's dev-server accepteert in development standaard alleen
+   requests met host `localhost` — een ander adres krijgt wel de pagina te zien, maar
+   zonder dat de knoppen werken (geen hydration, geen foutmelding, gewoon een dode
+   pagina). Zet je LAN-IP daarom in `next.config.ts` bij `allowedDevOrigins` (er staat
+   een uitgecommentarieerd voorbeeld klaar) en herstart `npm run dev`.
 2. **Tijdelijke publieke URL** via een tunnel-tool:
    ```bash
    npx ngrok http 3000
@@ -83,7 +89,8 @@ te testen, zonder iets de cloud in te hoeven:
    ```
    Beide geven een tijdelijke publieke `https://...`-URL die naar je lokale server wijst.
    Handig zodra testers niet op hetzelfde netwerk zitten. Sluit de tunnel af zodra je klaar
-   bent met testen.
+   bent met testen. De gebruikelijke ngrok/cloudflared-domeinen staan al in
+   `allowedDevOrigins`, dus dit werkt zonder extra configuratie.
 
 Pushmeldingen (Web Push) werken alleen over `https://` of `localhost` — via een ngrok/
 cloudflared-tunnel (die `https` geeft) werken ze dus ook voor externe testers.

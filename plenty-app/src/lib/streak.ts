@@ -2,6 +2,12 @@ import { prisma } from "@/lib/prisma";
 import { addDays, dayKey, isSameDay, startOfDay, weekKey } from "@/lib/dates";
 
 export async function computeStreak(userId: string, at: Date = new Date()) {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { createdAt: true },
+  });
+  const accountStart = startOfDay(user?.createdAt ?? at);
+
   const logs = await prisma.log.findMany({
     where: { userId },
     select: { loggedFor: true },
@@ -14,6 +20,8 @@ export async function computeStreak(userId: string, at: Date = new Date()) {
 
   // Safety cap: no reasonable streak exceeds a few years of daily logging.
   for (let i = 0; i < 3650; i++) {
+    if (day < accountStart) break; // days before signup can't count as a miss
+
     const key = dayKey(day);
     const wk = weekKey(day);
 
