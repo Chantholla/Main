@@ -1,0 +1,58 @@
+[
+  {
+    "key": "eerste_product",
+    "name": "Eerste Hap",
+    "icon": "🌱",
+    "benefitText": "Je hebt je eerste product gelogd — het begin van meer variatie op je bord.",
+    "criteria": { "type": "total_logs", "target": 1 }
+  },
+  {
+    "key": "ontdekker_10",
+    "name": "Ontdekker",
+    "icon": "🔎",
+    "benefitText": "10 verschillende producten geprobeerd — je darmen maken kennis met steeds meer plantenstoffen.",
+    "criteria": { "type": "unique_products", "target": 10 }
+  },
+  {
+    "key": "diversiteit_25",
+    "name": "Variatiekampioen",
+    "icon": "🌈",
+    "benefitText": "25 verschillende producten — dit is precies waar Plenty om draait: variatie boven volume.",
+    "criteria": { "type": "unique_products", "target": 25 }
+  },
+  {
+    "key": "alle_categorieen",
+    "name": "Compleet Bord",
+    "icon": "🍽️",
+    "benefitText": "Je hebt fruit, groente én kruiden gelogd — een compleet gevarieerd bord.",
+    "criteria": { "type": "all_categories" }
+  },
+  {
+    "key": "kruidenproever",
+    "name": "Kruidenproever",
+    "icon": "🌿",
+    "benefitText": "Kruiden zijn klein qua hoeveelheid maar leveren geconcentreerde plantenstoffen.",
+    "criteria": { "type": "category_count", "categorie": "kruid", "target": 1 }
+  },
+  {
+    "key": "seizoensgebonden_5",
+    "name": "Seizoensvolger",
+    "icon": "🗓️",
+    "benefitText": "5 producten gelogd die op dat moment in het seizoen waren — vers en lokaal.",
+    "criteria": { "type": "in_season_count", "target": 5 }
+  },
+  {
+    "key": "streak_7",
+    "name": "7-Daagse Vlam",
+    "icon": "🔥",
+    "benefitText": "7 dagen op rij iets gelogd — een echte gewoonte in wording.",
+    "criteria": { "type": "streak", "target": 7 }
+  },
+  {
+    "key": "subcategorie_10",
+    "name": "Familie-verzamelaar",
+    "icon": "🧬",
+    "benefitText": "10 verschillende plantenfamilies (subcategorieën) geraakt — brede diversiteit.",
+    "criteria": { "type": "unique_subcategories", "target": 10 }
+  }
+]
